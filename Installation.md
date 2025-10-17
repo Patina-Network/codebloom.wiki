@@ -1,5 +1,41 @@
-# test
-## test again
-### triple test
+# Pre-requisites
 
-# bye
+The following general software needs to be installed on your local machine:
+1. `jdk 21`: We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
+1. `maven`: Package manager to manage all our Java dependencies
+1. `dotenvx`: Used to load environment variables from the root `.env` file.
+1. `node`: Javascript runtime to run our frontend TypeScript code.
+1. `corepack`: A package manager for package managers (???) to help us set a consistent `pnpm` version across all devs.
+1. `pnpm@9`: Package manager that works faster than the default npm package manager.
+
+## MacOS
+
+The following instructions are using `homebrew` ([install instructions here](https://brew.sh/)), but it is not a requirement; you can follow along by installing all packages manually (though we would recommend against it).
+
+1. Install `openjdk@21`:
+   ```bash
+   brew install openjdk@21
+   ```
+
+1. Install `maven`:
+   ```bash
+   brew install maven
+   ```
+
+1. Install `node`:
+   ```
+   brew install node
+   ```
+
+1. You must then setup `corepack`. You can follow the instructions [here](https://github.com/nodejs/corepack?tab=readme-ov-file#how-to-install) on how to install and setup `corepack`. Once setup, simply enable `pnpm` on `corepack` like so:
+   ```
+   corepack enable pnpm
+   ```
+
+1. Install `dotenvx`:
+   ```bash
+   ```
+
+## Windows
+
+# IDE Integration
