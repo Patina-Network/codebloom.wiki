@@ -34,6 +34,7 @@ The following instructions are using `homebrew` ([install instructions here](htt
 
 1. Install `dotenvx`:
    ```bash
+   brew install dotenvx/brew/dotenvx
    ```
 
 ## Windows
