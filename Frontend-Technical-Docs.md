@@ -8,8 +8,6 @@ We have two main use-cases for the schema file:
   1. We have a helper method called `ApiURL` ([read about here](#apiurl)) which helps us maintain full type-safety when passing data between the frontend & backend and vice versa.
   2. All enums sent from the backend are converted into `TypeScript` enums, which allow us to programmatically define behaviors based on the enums. 
 
-## ApiURL
-
-
+https://github.com/tahminator/codebloom/blob/8a41e58ebef7143ff99b979a6a36be5264e13ba6/js/src/lib/api/common/apiURL.ts#L4-L9
 
  
