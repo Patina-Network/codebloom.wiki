@@ -19,23 +19,24 @@ You can view the implementation of `ApiURL` [here](https://github.com/tahminator
 `ApiURL` serves as the single entry point for building strongly-typed requests.  
 It provides the following core methods and behaviors:
 
-- **`ApiURL.create(path, options)`** — Static factory method that validates the provided path, method, and optionally path/query parameters.  
-  Returns an `ApiURL` instance with fully typed accessors.
+- **`ApiURL.create(path, options)`** — Static factory method to create `ApiURL`.that validates the provided path, method, and optionally path/query parameters.
+  - `path` - Must be a valid endpoint path.
+    > **Note**: URLs with dynamic paths are still supported.
 
-- **`.url`** — Returns the Web API `URL` object after substituting path and query parameters.
+- **`.url`** — Accessor that returns the Web API `URL` object after substituting path and query parameters.
   This can be passed directly into `fetch()`.
 
-- **`.method`** — Returns the validated HTTP method (e.g., `"GET"`, `"POST"`) to use in `fetch`.  
+- **`.method`** — Accessor returns the validated HTTP method (e.g., `"GET"`, `"POST"`) to use in `fetch`.  
   Only allows valid methods defined in the backend OpenAPI schema.
 
-- **`.req(body)`** — Serializes and validates a request body according to the backend’s expected type definition.  
+- **`.req(body)`** — Function that serializes and validates a request body (at compile-time) according to the backend’s expected type definition.  
   Under the hood, `.req` calls `JSON.stringify` for you. As such, it returns a `string` for use as `fetch`'s `body`.
 
 - **`.res(response)`** — Validates a JSON response against the expected type.  
-  Adds no runtime overhead—it’s purely a compile-time safety check.
+  Adds no runtime overhead - it’s purely a compile-time safety check.
   > **Note**: `.res` will always utilize the `200` response. This is because Codebloom uses a custom `ApiResponder` type that will always return something. Read more about how it's implemented in the backend [here](Backend-Technical-Docs#apiresponder) or the frontend [here](#unknownapiresponse).
 
-### Example
+### POST request example
 
 ```ts
 const { url, method, req, res } = ApiURL.create("/api/admin/user/admin/toggle", {
@@ -49,5 +50,27 @@ const response = await fetch(url, {
 });
 
 const json = res(await response.json());
+
+return json;
+```
+
+### Dynamic path example
+```ts
+  const { url, method, res } = ApiURL.create(
+    "/api/leetcode/submission/{submissionId}",
+    {
+      method: "GET",
+      params: {
+        submissionId,
+      },
+    },
+  );
+  const response = await fetch(url, {
+    method,
+  });
+
+  const json = res(await response.json());
+
+  return json;
 ```
 
