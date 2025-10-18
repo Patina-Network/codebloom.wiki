@@ -85,7 +85,7 @@ The Eclipse formatter and everything else should just work out of the box. You m
 
 ## Neovim
 
-**NOTE**: This may vary greatly by the current configuration of Neovim, but `LazyVim` is setup to essentially work out of the box.
+**NOTE**: This may vary greatly by the current configuration of Neovim, but the following setup _should_ work out the box using `LazyVim`.
 
 You need to install the following plugins:
 1. **nvim-jdtls** - LSP for Java in Neovim (Install as a plugin, not `Mason`)
