@@ -10,7 +10,7 @@ We have two main use-cases for the schema file:
  
 ## ApiURL
 
-You can view `ApiURL` [here](https://github.com/tahminator/codebloom/blob/main/js/src/lib/api/common/apiURL.ts).
+You can view the implementation of `ApiURL` [here](https://github.com/tahminator/codebloom/blob/main/js/src/lib/api/common/apiURL.ts).
 
 `ApiURL` is a custom utility class designed to enforce type-safe requests when the frontend is sending/receiving data to/from the backend. It integrates directly with the generated `schema.ts` (read more about `schema.ts` [here](#schemats)) file to ensure every `fetch` request — its method, parameters, body, and response — is validated at compile time.
 
@@ -22,14 +22,14 @@ It provides the following core methods and behaviors:
 - **`ApiURL.create(path, options)`** — Factory method that validates the provided path, method, and optionally path/query parameters.  
   Returns an `ApiURL` instance with fully typed accessors.
 
-- **`.url`** — Returns the final resolved `URL` object after substituting path and query parameters.  
+- **`.url`** — Returns the Web API `URL` object after substituting path and query parameters.
   This can be passed directly into `fetch()`.
 
 - **`.method`** — Returns the validated HTTP method (e.g., `"GET"`, `"POST"`) to use in `fetch`.  
   Only allows valid methods defined in the backend OpenAPI schema.
 
 - **`.req(body)`** — Serializes and validates a request body according to the backend’s expected type definition.  
-  Returns a `string` for use as `fetch`'s `body`.
+  Under the hood, `.req` calls `JSON.stringify` for you. As such, it returns a `string` for use as `fetch`'s `body`.
 
 - **`.res(response)`** — Validates a JSON response against the expected type.  
   Adds no runtime overhead—it’s purely a compile-time safety check.
