@@ -19,7 +19,7 @@ You can view the implementation of `ApiURL` [here](https://github.com/tahminator
 `ApiURL` serves as the single entry point for building strongly-typed requests.  
 It provides the following core methods and behaviors:
 
-- **`ApiURL.create(path, options)`** — Factory method that validates the provided path, method, and optionally path/query parameters.  
+- **`ApiURL.create(path, options)`** — Static factory method that validates the provided path, method, and optionally path/query parameters.  
   Returns an `ApiURL` instance with fully typed accessors.
 
 - **`.url`** — Returns the Web API `URL` object after substituting path and query parameters.
