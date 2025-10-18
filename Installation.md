@@ -1,4 +1,4 @@
-# Pre-requisites
+# Prerequisites
 
 The following general software needs to be installed on your local machine:
 1. `JDK 21`: We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
