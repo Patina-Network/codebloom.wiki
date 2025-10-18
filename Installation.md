@@ -77,7 +77,7 @@ You need to install the following plugins:
    - Official XML language support and formatter
    - Important for editing Java XML files like pom.xml
 
-[.vscode/](https://github.com/tahminator/tree/main/.vscode) defines some workspace defaults to help make development consistent.
+[.vscode/](https://github.com/tahminator/main/tree/.vscode) defines some workspace defaults to help make development consistent.
 
 ## IntelliJ
 
