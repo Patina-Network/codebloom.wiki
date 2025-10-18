@@ -1,6 +1,6 @@
 # Type generation
 
-### `openapi-typscript`
+## `schema.ts`
 
 We use `openapi-typescript` to introspect the backend's OpenAPI schema endpoint, which will then convert everything into TypeScript and save into a `schema.ts` file. This file is saved at `js/src/lib/api/types/autogen/schema.ts`. 
 
@@ -8,15 +8,15 @@ We have two main use-cases for the schema file:
   1. We have a helper method called `ApiURL` ([read about here](#apiurl)) which helps us maintain full type-safety when passing data between the frontend & backend and vice versa.
   2. All enums sent from the backend are converted into `TypeScript` enums, which allow us to programmatically define behaviors based on the enums. 
  
-### ApiURL
+## ApiURL
 
 You can view `ApiURL` [here](https://github.com/tahminator/codebloom/blob/main/js/src/lib/api/common/apiURL.ts).
 
-`ApiURL` is a custom utility class designed to enforce **type-safe communication** between the frontend and backend. It integrates directly with the generated `schema.ts` file to ensure every `fetch` request — its method, parameters, body, and response — is validated at compile time.
+`ApiURL` is a custom utility class designed to enforce type-safe requests when the frontend is sending/receiving data to/from the backend. It integrates directly with the generated `schema.ts` (read more about `schema.ts` [here](#schemats)) file to ensure every `fetch` request — its method, parameters, body, and response — is validated at compile time.
 
 ### Intent and Usage
 
-`ApiURL` serves as the single entry point for building strongly-typed backend requests.  
+`ApiURL` serves as the single entry point for building strongly-typed requests.  
 It provides the following core methods and behaviors:
 
 - **`ApiURL.create(path, options)`** — Factory method that validates the provided path, method, and optionally path/query parameters.  
