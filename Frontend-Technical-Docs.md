@@ -1,4 +1,4 @@
-# Type generation
+# Types
 
 ## `schema.ts`
 
