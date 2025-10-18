@@ -48,3 +48,5 @@ const response = await fetch(url, {
 });
 
 const json = res(await response.json());
+```
+
