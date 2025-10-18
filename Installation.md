@@ -89,12 +89,13 @@ The Eclipse formatter and everything else should just work out of the box. You m
 
 You need to install the following plugins:
 1. **nvim-jdtls** - LSP for Java in Neovim (Install as a plugin, not `Mason`)
+   - `nvim-jdtls` may require some additional configuration. If it helps, my current config can be found [here](https://github.com/tahminator/dotfiles/blob/main/.config/nvim/lua/plugins/jdtls.lua)
 1. **null-ls** - Provide a code bridge to formatting & LSP diagonostics. (Specifically used for Checkstyle formatting)
 1. **vtsls** - LSP for TypeScript in Neovim (can install through `Mason`)
 1. **eslint-lsp** - LSP Protocol for ESLint (can install through `Mason`)
 1. **tailwindcss-language-server** - LSP for Tailwind (can install through `Mason`)
 1. **json-lsp** - (Optional) LSP for JSON (can install through `Mason`)
-1. **dockerfile-language-server** - (Optional) LSP for Dockerfile
+1. **dockerfile-language-server** - (Optional) LSP for Dockerfile (can install through `Mason`)
 
 There is a `.lazy.lua` file in the root directory that will apply some default, but only for `LazyVim`. Of course, you may replicate the behavior in your own distribution (and maybe even create a pull request with the changes if you would like).
 
