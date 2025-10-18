@@ -1,8 +1,9 @@
 # Pre-requisites
 
 The following general software needs to be installed on your local machine:
-1. `jdk 21`: We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
+1. `JDK 21`: We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
 1. `maven`: Package manager to manage all our Java dependencies
+1. `just`: The runner for `Justfiles`, which we use to consolidate our run commands.
 1. `dotenvx`: Used to load environment variables from the root `.env` file.
 1. `node`: Javascript runtime to run our frontend TypeScript code.
 1. `corepack`: A package manager for package managers (???) to help us set a consistent `pnpm` version across all devs.
@@ -37,6 +38,19 @@ The following instructions are using `homebrew` ([install instructions here](htt
    brew install dotenvx/brew/dotenvx
    ```
 
+1. Install `just`:
+   ```bash
+   brew install just
+   ```
+
 ## Windows
 
+Unfortunately, I don't have a Windows machine that I develop on anymore, so I am unable to provide solid instructions for setup. However, you should be able to follow the exact same directions for [MacOS](#MacOS) but with `WinGet`/`Scoopy` or manual installations.
+
 # IDE Integration
+
+## VSCode
+
+
+
+## Neovim
