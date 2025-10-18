@@ -146,6 +146,8 @@ See examples:
 - [Custom Hooks Example](https://github.com/tahminator/codebloom/tree/main/js/src/app/dashboard/hooks.ts)
 - [Database Types Example](https://github.com/tahminator/codebloom/tree/main/js/src/lib/types/db)
 
+# Typesafety
+
 ## `schema.ts`
 
 We use `openapi-typescript` to introspect the backend's OpenAPI schema endpoint, which will then convert everything into TypeScript and save into a `schema.ts` file. This file is saved at `js/src/lib/api/types/autogen/schema.ts`. 
