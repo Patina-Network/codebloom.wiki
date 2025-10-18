@@ -141,11 +141,6 @@ If the styling is very complicated, you may reach for CSS files, but only if you
 
 Tailwind is inside this project due to the ease of prototyping during development, but you shouldn't have to use it in production. Thereby, it is discouraged but not banned.
 
-See examples:
-
-- [Custom Hooks Example](https://github.com/tahminator/codebloom/tree/main/js/src/app/dashboard/hooks.ts)
-- [Database Types Example](https://github.com/tahminator/codebloom/tree/main/js/src/lib/types/db)
-
 # Typesafety
 
 ## `schema.ts`
