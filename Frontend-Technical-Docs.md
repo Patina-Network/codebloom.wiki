@@ -1,13 +1,50 @@
 # Type generation
 
-## `openapi-typscript`
+### `openapi-typscript`
 
 We use `openapi-typescript` to introspect the backend's OpenAPI schema endpoint, which will then convert everything into TypeScript and save into a `schema.ts` file. This file is saved at `js/src/lib/api/types/autogen/schema.ts`. 
 
 We have two main use-cases for the schema file:
   1. We have a helper method called `ApiURL` ([read about here](#apiurl)) which helps us maintain full type-safety when passing data between the frontend & backend and vice versa.
   2. All enums sent from the backend are converted into `TypeScript` enums, which allow us to programmatically define behaviors based on the enums. 
-
-https://github.com/tahminator/codebloom/blob/8a41e58ebef7143ff99b979a6a36be5264e13ba6/js/src/lib/api/common/apiURL.ts#L4-L9
-
  
+### ApiURL
+
+You can view `ApiURL` [here](https://github.com/tahminator/codebloom/blob/main/js/src/lib/api/common/apiURL.ts).
+
+`ApiURL` is a custom utility class designed to enforce **type-safe communication** between the frontend and backend. It integrates directly with the generated `schema.ts` file to ensure every `fetch` request — its method, parameters, body, and response — is validated at compile time.
+
+### Intent and Usage
+
+`ApiURL` serves as the single entry point for building strongly-typed backend requests.  
+It provides the following core methods and behaviors:
+
+- **`ApiURL.create(path, options)`** — Factory method that validates the provided path, method, and optionally path/query parameters.  
+  Returns an `ApiURL` instance with fully typed accessors.
+
+- **`.url`** — Returns the final resolved `URL` object after substituting path and query parameters.  
+  This can be passed directly into `fetch()`.
+
+- **`.method`** — Returns the validated HTTP method (e.g., `"GET"`, `"POST"`) to use in `fetch`.  
+  Only allows valid methods defined in the backend OpenAPI schema.
+
+- **`.req(body)`** — Serializes and validates a request body according to the backend’s expected type definition.  
+  Returns a `string` for use as `fetch`'s `body`.
+
+- **`.res(response)`** — Validates a JSON response against the expected type.  
+  Adds no runtime overhead—it’s purely a compile-time safety check.
+
+### Example
+
+```ts
+const { url, method, req, res } = ApiURL.create("/api/admin/user/admin/toggle", {
+  method: "POST",
+});
+
+const response = await fetch(url, {
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: req({ id: userId, toggleTo }),
+});
+
+const json = res(await response.json());
