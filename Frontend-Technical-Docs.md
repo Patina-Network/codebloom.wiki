@@ -33,7 +33,7 @@ It provides the following core methods and behaviors:
 
 - **`.res(response)`** — Validates a JSON response against the expected type.  
   Adds no runtime overhead—it’s purely a compile-time safety check.
-  > **Note**: `.res` will always the `200` response. This is because Codebloom uses a custom `ApiResponder` type that will always return something. Read more about how it's implemented in the backend [here](Backend-Technical-Docs#apiresponder) or the frontend [here](#unknownapiresponse).
+  > **Note**: `.res` will always utilize the `200` response. This is because Codebloom uses a custom `ApiResponder` type that will always return something. Read more about how it's implemented in the backend [here](Backend-Technical-Docs#apiresponder) or the frontend [here](#unknownapiresponse).
 
 ### Example
 
