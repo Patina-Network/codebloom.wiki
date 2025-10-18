@@ -51,11 +51,9 @@ Unfortunately, I don't have a Windows machine that I develop on anymore, so I am
 
 ## VSCode
 
-**NOTE**: If you launch the codebloom workspace in VSCode, it will prompt you to install recommended extensions to the workspace, which will include everything below.
+> **NOTE**: If you launch the codebloom workspace in VSCode, it will prompt you to install recommended extensions to the workspace, which will include everything below.
+> <br /><img width="470" height="135" alt="image" src="https://github.com/user-attachments/assets/c017f866-e7ee-4f02-b978-32ebe318db2f" />
 
-<img width="470" height="135" alt="image" src="https://github.com/user-attachments/assets/c017f866-e7ee-4f02-b978-32ebe318db2f" />
-
-***
 
 
 You need to install the following plugins:
@@ -91,7 +89,7 @@ The Eclipse formatter and everything else should just work out of the box. You m
 
 ## Neovim
 
-**NOTE**: This may vary greatly by the current configuration of Neovim, but the following setup _should_ work out the box using `LazyVim`.
+> **NOTE**: This may vary greatly by the current configuration of Neovim, but the following setup _should_ work out the box using `LazyVim`.
 
 You need to install the following plugins:
 1. **nvim-jdtls** - LSP for Java in Neovim (Install as a plugin, not `Mason`)
