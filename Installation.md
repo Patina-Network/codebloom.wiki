@@ -51,6 +51,30 @@ Unfortunately, I don't have a Windows machine that I develop on anymore, so I am
 
 ## VSCode
 
+You need to install the following plugins:
+1. EditorConfig: 
+1. Prettier: Javascript formatter
+   - Helps maintain consistent styling
+   - Configure format on save [following these instructions](https://stackoverflow.com/questions/39494277/how-do-you-format-code-on-save-in-vs-code)
+1. ESLint: Javascript linter
+   - Integrates with your project's ESLint configuration
+1. Babel JavaScript: Improves JSX syntax highlighting
+1. Docker: Provides Dockerfile IntelliSense
+1. DotENV: .env file syntax highlighting
+1. Pretty Typescript Errors: Simplifies complex TypeScript error messages
+1. Extension Pack for Java:
+1. - Includes debuggers, formatters, and managers
+   - Supports format on save
+1. Spring Boot Extension Pack: Additional Spring Boot-specific tooling
+1. SQL Formatter: Formats SQL files with format on save
+1. Tailwind CSS IntelliSense: Provides intelligent suggestions for Tailwind classes
+1. XML by RedHat:
+   - Official XML language support and formatter
+   - Important for editing Java XML files like pom.xml
 
+## IntelliJ
+
+You need to install the following plugins:
+1. EditorConfig
 
 ## Neovim
