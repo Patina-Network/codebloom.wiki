@@ -1,13 +1,13 @@
 # Prerequisites
 
 The following general software needs to be installed on your local machine:
-1. `JDK 21`: We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
-1. `maven`: Package manager to manage all our Java dependencies
-1. `just`: The runner for `Justfiles`, which we use to consolidate our run commands.
-1. `dotenvx`: Used to load environment variables from the root `.env` file.
-1. `node`: Javascript runtime to run our frontend TypeScript code.
-1. `corepack`: A package manager for package managers (???) to help us set a consistent `pnpm` version across all devs.
-1. `pnpm@9`: Package manager that works faster than the default npm package manager.
+1. `JDK 21` - We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
+1. `maven` - Package manager to manage all our Java dependencies
+1. `just` - The runner for `Justfiles`, which we use to consolidate our run commands.
+1. `dotenvx` - Used to load environment variables from the root `.env` file.
+1. `node` - Javascript runtime to run our frontend TypeScript code.
+1. `corepack` - A package manager for package managers (???) to help us set a consistent `pnpm` version across all devs.
+1. `pnpm@9` - Package manager that works faster than the default npm package manager.
 
 ## MacOS
 
@@ -52,29 +52,49 @@ Unfortunately, I don't have a Windows machine that I develop on anymore, so I am
 ## VSCode
 
 You need to install the following plugins:
-1. EditorConfig: 
-1. Prettier: Javascript formatter
+1. **EditorConfig** - Applies consistent spacing width and type across all editors 
+1. **Checkstyle for Java** - Java static analyzer
+1. **Prettier** - Javascript formatter
    - Helps maintain consistent styling
    - Configure format on save [following these instructions](https://stackoverflow.com/questions/39494277/how-do-you-format-code-on-save-in-vs-code)
-1. ESLint: Javascript linter
+1. **ESLint** - Javascript linter
    - Integrates with your project's ESLint configuration
-1. Babel JavaScript: Improves JSX syntax highlighting
-1. Docker: Provides Dockerfile IntelliSense
-1. DotENV: .env file syntax highlighting
-1. Pretty Typescript Errors: Simplifies complex TypeScript error messages
-1. Extension Pack for Java:
-1. - Includes debuggers, formatters, and managers
+1. **Babel JavaScript** - Improves JSX syntax highlighting
+1. **Docker** - Provides Dockerfile IntelliSense
+1. **DotENV** - .env file syntax highlighting
+1. **Prettier** - Typescript Errors: Simplifies complex TypeScript error messages
+1. **Extension Pack for Java**
+   - Includes debuggers, formatters, and managers
    - Supports format on save
-1. Spring Boot Extension Pack: Additional Spring Boot-specific tooling
-1. SQL Formatter: Formats SQL files with format on save
-1. Tailwind CSS IntelliSense: Provides intelligent suggestions for Tailwind classes
-1. XML by RedHat:
+1. **Spring Boot Extension Pack** - Additional Spring Boot-specific tooling
+1. **SQL Formatter** - Formats SQL files with format on save
+1. **Tailwind CSS IntelliSense** - Provides intelligent suggestions for Tailwind classes
+1. **XML by RedHat**
    - Official XML language support and formatter
    - Important for editing Java XML files like pom.xml
+
+The `.vscode/` defines some workspace defaults to help make development consistent.
 
 ## IntelliJ
 
 You need to install the following plugins:
-1. EditorConfig
+1. **EditorConfig** - Applies consistent spacing width and type across all editors 
+1. **Checkstyle-IDEA** - Java static analyzer
+
+The Eclipse formatter and everything else should just work out of the box. You may need to install some plugins for TypeScript support, including Prettier, ESLint, Babel, Prettier, Tailwind, and more.
 
 ## Neovim
+
+**NOTE**: This may vary greatly by the current configuration of Neovim, but `LazyVim` is setup to essentially work out of the box.
+
+You need to install the following plugins:
+1. **nvim-jdtls** - LSP for Java in Neovim (Install as a plugin, not `Mason`)
+1. **null-ls** - Provide a code bridge to formatting & LSP diagonostics. (Specifically used for Checkstyle formatting)
+1. **vtsls** - LSP for TypeScript in Neovim (can install through `Mason`)
+1. **eslint-lsp** - LSP Protocol for ESLint (can install through `Mason`)
+1. **tailwindcss-language-server** - LSP for Tailwind (can install through `Mason`)
+1. **json-lsp** - (Optional) LSP for JSON (can install through `Mason`)
+
+There is a `.lazy.lua` file in the root directory that will apply some default, but only for `LazyVim`. Of course, you may replicate the behavior in your own distribution (and maybe even create a pull request with the changes if you would like).
+
+
