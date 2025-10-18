@@ -125,7 +125,7 @@ Complicated hooks should have JSDoc comments at the top of the function like so:
  */
 ```
 
-as well as comments inside of the function wherever necessary. A good example is [here](https://github.com/tahminator/codebloom/tree/main/js/src/lib/hooks/useUrlState.ts).
+as well as comments inside of the function wherever necessary. A good example can be found [here](https://github.com/tahminator/codebloom/tree/main/js/src/lib/hooks/useUrlState.ts).
 
 ## Styling
 
