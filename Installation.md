@@ -69,7 +69,6 @@ You need to install the following plugins:
    - Includes debuggers, formatters, and managers
    - Supports format on save
 1. **Spring Boot Extension Pack** - Additional Spring Boot-specific tooling
-1. **SQL Formatter** - Formats SQL files with format on save
 1. **Tailwind CSS IntelliSense** - Provides intelligent suggestions for Tailwind classes
 1. **XML by RedHat**
    - Official XML language support and formatter
