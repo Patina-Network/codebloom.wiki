@@ -94,6 +94,7 @@ You need to install the following plugins:
 1. **eslint-lsp** - LSP Protocol for ESLint (can install through `Mason`)
 1. **tailwindcss-language-server** - LSP for Tailwind (can install through `Mason`)
 1. **json-lsp** - (Optional) LSP for JSON (can install through `Mason`)
+1. **dockerfile-language-server** - (Optional) LSP for Dockerfile
 
 There is a `.lazy.lua` file in the root directory that will apply some default, but only for `LazyVim`. Of course, you may replicate the behavior in your own distribution (and maybe even create a pull request with the changes if you would like).
 
