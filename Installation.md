@@ -53,6 +53,11 @@ Unfortunately, I don't have a Windows machine that I develop on anymore, so I am
 
 **NOTE**: If you launch the codebloom workspace in VSCode, it will prompt you to install recommended extensions to the workspace, which will include everything below.
 
+<img width="470" height="135" alt="image" src="https://github.com/user-attachments/assets/c017f866-e7ee-4f02-b978-32ebe318db2f" />
+
+***
+
+
 You need to install the following plugins:
 1. **EditorConfig** - Applies consistent spacing width and type across all editors 
 1. **Checkstyle for Java** - Java static analyzer
