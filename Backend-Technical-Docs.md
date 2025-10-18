@@ -8,11 +8,11 @@
 
 `just backend-test` - Run Checkstyle and then the full test suite.
 
+# Environment variables
+
+WIP
+
 # Authentication Routes and Flow
-
-## Base Endpoint
-
-All authentication routes are prefixed with: `/api/auth/*`
 
 ## Custom Routes
 
@@ -37,13 +37,6 @@ All authentication routes are prefixed with: `/api/auth/*`
   - Cookie Settings:
     - Name: `session_token`
     - Max Age: **30 days** (configurable via a private variable).
-
-## Environment Variables
-
-Include the following in your `.env` file for OAuth configuration:
-
-- DISCORD_CLIENT_ID=your-client-id
-- DISCORD_CLIENT_SECRET=your-client-secret
 
 ## Backend Objects
 
