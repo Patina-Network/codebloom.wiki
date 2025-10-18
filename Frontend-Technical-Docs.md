@@ -1,3 +1,17 @@
+# Dev Commands
+
+`just dev` - Will run both the backend and frontend development server at the same time.
+
+`just frontend-install` - Download any missing frontend dependencies. An alias for `cd js && pnpm i`.
+
+`just frontend-dev` - Will only startup the frontend Vite dev server.
+
+`just types-gen` - Regenerate the `schema.ts` file.
+> [!NOTE]
+> The backend must be running
+
+`just frontend-test` - Run the entire frontend test suite - linters, autoformatters, typechecking, etc
+
 # Types
 
 ## `schema.ts`
@@ -34,7 +48,8 @@ It provides the following core methods and behaviors:
 
 - **`.res(response)`** — Function that validates a JSON response against the expected type.  
   Adds 0 runtime overhead - it’s purely a compile-time safety check.
-  > **Note**: `.res` will always utilize the `200` response. This is because Codebloom uses a custom `ApiResponder` type that will always return something. Read more about how it's implemented in the backend [here](Backend-Technical-Docs#apiresponder) or the frontend [here](#unknownapiresponse).
+  > [!NOTE]
+  > T `.res` will always utilize the `200` response. This is because Codebloom uses a custom `ApiResponder` type that will always return something. Read more about how it's implemented in the backend [here](Backend-Technical-Docs#apiresponder) or the frontend [here](#unknownapiresponse).
 
 ### POST request example
 
