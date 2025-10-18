@@ -51,6 +51,8 @@ Unfortunately, I don't have a Windows machine that I develop on anymore, so I am
 
 ## VSCode
 
+**NOTE**: If you launch the codebloom workspace in VSCode, it will prompt you to install recommended extensions to the workspace, which will include everything below.
+
 You need to install the following plugins:
 1. **EditorConfig** - Applies consistent spacing width and type across all editors 
 1. **Checkstyle for Java** - Java static analyzer
@@ -62,7 +64,7 @@ You need to install the following plugins:
 1. **Babel JavaScript** - Improves JSX syntax highlighting
 1. **Docker** - Provides Dockerfile IntelliSense
 1. **DotENV** - `.env` file syntax highlighting
-1. **Prettier** - Typescript Errors: Simplifies complex TypeScript error messages
+1. **Prettier Typescript Errors**: Simplifies complex TypeScript error messages
 1. **Extension Pack for Java**
    - Includes debuggers, formatters, and managers
    - Supports format on save
