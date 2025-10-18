@@ -45,7 +45,7 @@ The following instructions are using `homebrew` ([install instructions here](htt
 
 ## Windows
 
-Unfortunately, I don't have a Windows machine that I develop on anymore, so I am unable to provide solid instructions for setup. However, you should be able to follow the exact same directions for [MacOS](#MacOS) but with `WinGet`/`Scoopy` or manual installations.
+Unfortunately, I don't have a Windows machine that I develop on anymore, so I am unable to provide solid instructions for setup. However, you should be able to follow the exact same directions for [MacOS](#MacOS) but with `WinGet`/`Scoopy` or manually installing each software.
 
 # IDE Integration
 
