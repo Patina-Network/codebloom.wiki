@@ -32,8 +32,8 @@ It provides the following core methods and behaviors:
 - **`.req(body)`** — Function that serializes and validates a request body (at compile-time) according to the backend’s expected type definition.  
   Under the hood, `.req` calls `JSON.stringify` for you. As such, it returns a `string` for use as `fetch`'s `body`.
 
-- **`.res(response)`** — Validates a JSON response against the expected type.  
-  Adds no runtime overhead - it’s purely a compile-time safety check.
+- **`.res(response)`** — Function that validates a JSON response against the expected type.  
+  Adds 0 runtime overhead - it’s purely a compile-time safety check.
   > **Note**: `.res` will always utilize the `200` response. This is because Codebloom uses a custom `ApiResponder` type that will always return something. Read more about how it's implemented in the backend [here](Backend-Technical-Docs#apiresponder) or the frontend [here](#unknownapiresponse).
 
 ### POST request example
