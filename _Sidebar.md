@@ -1,4 +1,6 @@
 [Home](/tahminator/codebloom/wiki)
+[Contributing](/tahminator/codebloom/wiki/Contributing)
+
 <details>
   <summary>Click to expand</summary>
 
