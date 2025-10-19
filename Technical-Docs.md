@@ -1,4 +1,7 @@
-* [Developer Environment](/tahminator/codebloom/wiki/Developer-Environment)
+### Developer environment
+
+* [Setup](/tahminator/codebloom/wiki/Setup)
+* [Developer Commands](/tahminator/codebloom/wiki/Developer-Commands)
 
 <!-- -->
 
