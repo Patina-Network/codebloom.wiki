@@ -65,7 +65,7 @@ Unfortunately, I don't have a Windows machine that I develop on anymore, so I am
 
 ## VSCode
 
-> **NOTE**: If you launch the codebloom workspace in VSCode, it will prompt you to install recommended extensions to the workspace, which will include everything below.
+> **NOTE**: If you open the codebloom repository in VSCode, it will prompt you to install recommended extensions to the workspace, which will include everything below.
 > <br /><img width="470" height="135" alt="image" src="https://github.com/user-attachments/assets/c017f866-e7ee-4f02-b978-32ebe318db2f" />
 
 
