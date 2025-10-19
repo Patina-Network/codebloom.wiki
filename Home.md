@@ -1,3 +1,6 @@
+> [!CAUTION]
+> Wiki is currently being written. Expect lots of broken links and outdated/incorrect information.
+
 ## What is CodeBloom?
 
 CodeBloom is a lower-stakes LeetCode leaderboard system designed primarily (but not only) for students to compete with peers & friends to help them get started on their technical preparations.
