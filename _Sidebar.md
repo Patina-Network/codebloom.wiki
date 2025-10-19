@@ -2,7 +2,7 @@
   <summary><a href="/tahminator/codebloom/wiki">Home</a></summary>
 </details>
 <details>
-  <summary><a href="/wiki/Frontend-Technical-Docs">Frontend Docs</a></summary>
+  <summary><a href="/tahminator/codebloom/wiki/Technical-Docs">Technical Docs</a></summary>
   <ul>
     <li><a href="/wiki/Frontend-Technical-Docs#setup">Setup</a></li>
     <li><a href="/wiki/Frontend-Technical-Docs#api-layer">API Layer</a></li>
@@ -11,7 +11,7 @@
 </details>
 
 <details>
-  <summary><a href="/wiki/Backend-Technical-Docs">Backend Docs</a></summary>
+  <summary><a href="/tahminator/codebloom/wiki/Features">Features</a></summary>
   <ul>
     <li><a href="/wiki/Backend-Technical-Docs#architecture">Architecture</a></li>
     <li><a href="/wiki/Backend-Technical-Docs#api-endpoints">API Endpoints</a></li>
