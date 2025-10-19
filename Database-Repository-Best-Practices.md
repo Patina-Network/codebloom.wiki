@@ -54,6 +54,8 @@ This document should represent the best practices for writing/creating repositor
 
 4. ## Repository Rules
 
+   Follow these rules when it comes to repositories:
+
     1. ### **_Create_**
 
         - The function for creating a new database object should always return void. Instead, the function should accept an input of the database object, and in the implementation, use the setters on the object to update any new values from the database. **NOTE - You should make this specific behavior clear in the interface file for the specific creation method**
