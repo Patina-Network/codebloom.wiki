@@ -1,12 +1,20 @@
+- [TL:DR](#tldr)
+- [Client Features](#client-features)
+- [Authentication](#authentication)
+- [Rate Limiting](#rate-limiting)
+- [GraphQL Queries](#graphql-queries)
+- [Error Handling](#error-handling)
+- [Usage in Codebase](#usage-in-codebase)
+
 # TL:DR
 
 We have a Leetcode client that interfaces with leetcode.com's GraphQL API to fetch question data, user submissions, and other information. It handles authentication by automatically stealing session cookies via Playwright.
 
-The main client can be found at [LeetcodeClientImpl.java](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/LeetcodeClientImpl.java), though we only use [ThrottledLeetcodeClient](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/throttled/ThrottledLeetcodeClientImpl.java) to avoid rate-limiting.
+The main client can be found at [`LeetcodeClientImpl.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/LeetcodeClientImpl.java), though we only use [`ThrottledLeetcodeClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/throttled/ThrottledLeetcodeClientImpl.java) to avoid rate-limiting.
 
 # Client Features
 
-The `LeetcodeClient` interface provides these methods:
+The [`LeetcodeClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/LeetcodeClient.java) interface provides these methods:
 
 - `findQuestionBySlug` - Gets full question details including title, difficulty, acceptance rate, and topic tags
 - `findSubmissionsByUsername` - Fetches recent accepted submissions for a user
@@ -15,9 +23,12 @@ The `LeetcodeClient` interface provides these methods:
 - `getUserProfile` - Fetches user profile data (ranking, avatar, bio)
 - `getAllTopicTags` - Returns all available question topic tags
 
+> [!WARNING]
+> This list of methods may not be up to date. Instead, check [`LeetcodeClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/LeetcodeClient.java)
+
 # Authentication
 
-We use a scheduled task (`LeetcodeAuthStealer`) that:
+We have a scheduled task at [`LeetcodeAuthStealer.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/scheduled/auth/LeetcodeAuthStealer.java) that:
 
 - Runs every 30 minutes to refresh session cookies
 - Uses Playwright to automate GitHub OAuth login flow
@@ -28,7 +39,7 @@ This is necessary because leetcode.com requires authenticated requests for most 
 
 # Rate Limiting
 
-We have a `ThrottledLeetcodeClient` that wraps the main client with rate limiting:
+We have a class called [`ThrottledLeetcodeClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/throttled/ThrottledLeetcodeClient.java) ([impl](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/leetcode/throttled/ThrottledLeetcodeClientImpl.java)) that wraps the main client with rate limiting:
 
 - Uses bucket4j for token bucket rate limiting
 - Configured for 1 request per 100ms to avoid getting blocked
@@ -44,6 +55,9 @@ All API calls use GraphQL queries stored in the `queries` package:
 - `GetPotd` - Get daily challenge question
 - `GetUserProfile` - Get user profile info
 - `GetTopics` - Get all topic tags
+
+> [!WARNING]
+> This list of methods may not be up to date. Instead, check [`queries/`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/leetcode/queries)
 
 # Error Handling
 
