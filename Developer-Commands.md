@@ -4,13 +4,23 @@
 # Shared
 
 `just dev` - Will run both the backend and frontend development server at the same time.
+
 `just devd` - Will run both the backend and frontend development server at the same time, but the backend will be in debug mode. See `just backend-dev-debug`.
 
 # Database 
 
 `just migrate` - Will migrate your local database using the credentials provided in `.env`
+
+`just migrate-prod` - Will manually migrate production database using the credentials provided in `.env.production`
 > [!WARNING]
-> There are other commands, such as `just migrate-prod` or `copy-stg`, but they are only used by [@tahminator](/tahminator) in the event of a manual fallback.
+> Should be used sparingly
+
+`just copy-stg` - Will pull credentials from `infra/.env.production` and do the following:
+  1. Drop all tables from staging db
+  2. Copy all data from production db to staging db
+  3. Scrub/sanitize all records/tables that should not be allowed in staging db.
+> [!WARNING]
+> Should be used sparingly
 
 # Frontend
 
