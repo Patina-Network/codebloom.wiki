@@ -9,7 +9,8 @@
 
 <!-- -->
 
-* [Full Type-Safety](/tahminator/codebloom/wiki/Full-Type-Safety)
+### Frontend-Specific
+* [Read about how we used our backend's OpenAPI schema on the frontend to enforce type-safety across the stack](/tahminator/codebloom/wiki/Frontend-Best-Practices#typesafety)
 
 <!-- -->
 
