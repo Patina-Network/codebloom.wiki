@@ -1,3 +1,6 @@
+<details>
+  <summary><a href="/wiki">Home</a></summary>
+</details>
 <a href="/tahminator/codebloom/wiki">Home</a>
 
 <details>
