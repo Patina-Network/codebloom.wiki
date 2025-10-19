@@ -1,0 +1,33 @@
+# Shared
+
+`just dev` - Will run both the backend and frontend development server at the same time.
+
+# Frontend
+
+`just dev` - Will run both the backend and frontend development server at the same time.
+
+`just frontend-install` - Download any missing frontend dependencies. An alias for `cd js && pnpm i`.
+
+`just frontend-dev` - Will only startup the frontend Vite dev server.
+
+`just types-gen` - Regenerate the `schema.ts` file.
+> [!NOTE]
+> The backend must be running
+
+`just frontend-test` - Run the entire frontend test suite - linters, autoformatters, typechecking, etc
+
+# Backend
+
+`just backend-install` - Builds and installs Spring backend. An alias for `./mvnw install -DskipTests=true`.
+
+`just backend-dev` - Will only startup the backend Spring dev server.
+
+`just backend-test` - Run Checkstyle and then the full test suite.
+
+# React Email
+
+`just email-dev` - Run the React Email dev server.
+
+`just email-gen` - Will run `email/email.sh` which will build all React Email components into HTML and pass them into the backend's static folder.
+> [!NOTE]
+> This mainly used in development.
