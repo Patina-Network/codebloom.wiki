@@ -1,4 +1,2 @@
-<div align="center">
-<a href="/tahminator/codebloom/wiki/Type-Generation">Type generation</a>
-<a href="/tahminator/codebloom/wiki/Backend-Repo-Best-Practices">Backend DB Repository Best Practices</a>
-</div>
+* [Type generation](/tahminator/codebloom/wiki/Type-Generation)
+* [Backend Database Repository Best Practices](/tahminator/codebloom/wiki/Backend-Repo-Best-Practices)
