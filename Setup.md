@@ -7,7 +7,7 @@
   - [Neovim](#neovim)
 - [Database](#database)
   - [MacOS + Postgres.app](#macos--postgresapp)
-  - [Other](#macos--other)
+  - [Other](#other)
 - [Secrets](#Secrets)
 
 # Prerequisites
