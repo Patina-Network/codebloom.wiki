@@ -1,4 +1,4 @@
-## 📚 Documentation
+<a href="/wiki">Home</a>
 
 <details>
   <summary><a href="/wiki/Frontend-Technical-Docs">Frontend Docs</a></summary>
