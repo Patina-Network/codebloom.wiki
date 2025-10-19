@@ -78,6 +78,10 @@ This document should represent the best practices for writing/creating repositor
              * <li>name</li>
              * <li>type</li>
              * </ul>
+             * optional fields:
+             * <ul>
+             * <li>email</li>
+             * </ul>
              */
             void createAgent(Agent agent);
 
@@ -133,7 +137,7 @@ This document should represent the best practices for writing/creating repositor
              * @note - The provided object's methods will be overridden with any returned
              * data from the database.
              *
-             * @param agent - overridden fields:
+             * @param agent - overridable fields:
              * <ul>
              * <li>name</li>
              * <li>type</li>
