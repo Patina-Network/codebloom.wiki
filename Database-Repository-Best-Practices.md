@@ -52,7 +52,7 @@ This document should represent the best practices for writing/creating repositor
         }
         ```
 
-4. Follow these rules when it comes to repositories:
+4. ## Repository Rules
 
     1. ### **_Create_**
 
