@@ -15,5 +15,5 @@
 <!-- -->
 
 ### Backend Specific
-* [Backend Database Repository Best Practices](/tahminator/codebloom/wiki/Backend-Repo-Best-Practices)
+* [Database Repository Best Practices](/tahminator/codebloom/wiki/DB-Repo-Best-Practices)
 * [Leetcode Client](/tahminator/codebloom/wiki/Leetcode-Client)
