@@ -1,4 +1,3 @@
-# Table of Contents
 - [Prerequisites](#prerequisites)
   - [MacOS](#macos)
   - [Windows](#windows)
@@ -6,6 +5,8 @@
   - [VSCode](#vscode)
   - [IntelliJ](#intellij)
   - [Neovim](#neovim)
+- [Database](#database)
+- [Secrets](#Secrets)
 
 # Prerequisites
 
@@ -110,6 +111,32 @@ You need to install the following plugins:
 1. **json-lsp** - (Optional) LSP for JSON (can install through `Mason`)
 1. **dockerfile-language-server** - (Optional) LSP for Dockerfile (can install through `Mason`)
 
-There is a [.lazy.lua](https://github.com/tahminator/codebloom/tree/main/.lazy.lua) file in the root directory that will apply some default, but only for `LazyVim`. Of course, you may replicate the behavior in your own distribution (and maybe even create a pull request with the changes if you would like).
+There is a [.lazy.lua](https://github.com/tahminator/codebloom/tree/main/.lazy.lua) file in the root directory that will apply some default, but only for `LazyVim`. Of course, you can replicate the behavior in your own distribution (and create a pull request with the changes).
+
+# Database
+
+We currently use Postgres 16 locally to match production (but some members of the team have used 17 locally with no issues). You can feel free to download Postgres however you want, but the way we have all chose to set it up is with [Postgres.app](https://postgresapp.com) on MacOS.
+
+## MacOS + Postgres.app
+
+1. Install `postgresapp` through `homebrew` (or the website if you would prefer to do so)
+   ```bash
+   brew install --cask postgres-unofficial
+   ```
+
+2. Open `Postgres.app` and click "Initialize" to create a new server
+
+3. Configure your `$PATH` to use the included command line tools (optional):
+   ```bash
+   sudo mkdir -p /etc/paths.d &&
+   echo /Applications/Postgres.app/Contents/Versions/latest/bin | sudo tee /etc/paths.d/postgresapp
+   ```
+
+## Other
+
+You may install it with Docker, or directly through [postgresql.com](https://postgresql.com) if you would like. While there are no directions I can directly offer to you, there are some very good tutorials online on how to do so.
+
+# Secrets
+
 
 
