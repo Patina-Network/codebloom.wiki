@@ -1,5 +1,5 @@
 <details open>
-  <summary><a href="/wiki">Home</a></summary>
+  <summary><a href="/tahminator/codebloom/wiki">Home</a></summary>
 </details>
 <details>
   <summary><a href="/wiki/Frontend-Technical-Docs">Frontend Docs</a></summary>
