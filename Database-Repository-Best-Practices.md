@@ -13,13 +13,13 @@ This document should represent the best practices for writing/creating repositor
 
 **NOTE - All examples will assume that the database table name is `Agent`**
 
-1. Location of files should be in the `common/db` folder.
+1. ## Location of files should be in the `common/db` folder.
     - Repositories should be placed into `common/db/repos/*`
     - Models should be placed into `common/db/models/*`
-2. Use interface pattern.
+2. ## Use interface pattern.
     - The interface file should be named `AgentRepository`
     - The implementation should be named `AgentSqlRepository`.
-3. Stick to using Lombok for the Java database models.
+3. ## Stick to using Lombok for the Java database models.
 
     - Required annotations:
 
@@ -54,7 +54,7 @@ This document should represent the best practices for writing/creating repositor
 
 4. Follow these rules when it comes to repositories:
 
-    1. **_Create_**
+    1. ### **_Create_**
 
         - The function for creating a new database object should always return void. Instead, the function should accept an input of the database object, and in the implementation, use the setters on the object to update any new values from the database. **NOTE - You should make this specific behavior clear in the interface file for the specific creation method**
         - If you accept the object itself as an input (which you almost always should), make sure to leave a note about what fields are required to be
@@ -83,7 +83,7 @@ This document should represent the best practices for writing/creating repositor
         }
         ```
 
-    2. **Read/Find**
+    2. ### **Read/Find**
 
         - Read functions should indicate the required values in order to find the row to read (e.g. `byId` or `byLeaderboardName`).
         - Read methods should return the database model object, but you should use a private method to standardize the way that the object is read from the ResultSet. Here is an example:
@@ -116,7 +116,7 @@ This document should represent the best practices for writing/creating repositor
             }
             ```
 
-    3. **Update**
+    3. ### **Update**
 
         - For update functions, you should return a boolean depending on whether or not the operation was successful or not, but you should also refer to the **Create** operation and replace any values on the object if required. The function name should include what the function will use to search for the row to update (e.g. `byId` or `byUserId`), but you should still pass in the entire Object if it may need to be updated.
         - Use Javadoc to indicate what fields will be updated, like in the example below:
@@ -143,7 +143,7 @@ This document should represent the best practices for writing/creating repositor
         }
         ```
 
-    4. **Delete**
+    4. ### **Delete**
 
         - For delete operations, you should return a boolean depending on whether or not the operation was successful or not. The entire Object is not required to be passed in, just what the function requires to find the row to delete.
 
@@ -159,10 +159,10 @@ This document should represent the best practices for writing/creating repositor
         }
         ```
 
-    5. **Exceptions**
+    5. ### **Exceptions**
 
         - There is a chance you may need to implement a method that doesn't fall neatly into the standards, such as searching for an external object ID (e.g. finding UserTags by using an userId). These are completely reasonable, and it's well within means to attempt a solution, which can get revised during pull requests.
 
-5. Examples
+5. ## Examples
     - [Auth table](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/db/repos/auth/AuthRepository.java)
     - [UserTag table](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/db/repos/usertag)
