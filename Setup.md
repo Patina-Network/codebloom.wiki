@@ -1,3 +1,12 @@
+# Table of Contents
+- [Prerequisites](#prerequisites)
+  - [MacOS](#macos)
+  - [Windows](#windows)
+- [IDE Integration](#ide-integration)
+  - [VSCode](#vscode)
+  - [IntelliJ](#intellij)
+  - [Neovim](#neovim)
+
 # Prerequisites
 
 The following general software needs to be installed on your local machine:
