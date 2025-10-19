@@ -132,7 +132,10 @@ You can feel free to download Postgres however you want, but the way we have all
    brew install --cask postgres-unofficial
    ```
 
-2. Open `Postgres.app` and click "Initialize" to create a new server
+2. Open `Postgres.app` and click "Initialize" to create a new server. You are now ready to go!
+   > - For `Postgres.app` instances, the password you enter to access the database doesn't matter
+   > - On first connection attempt, Postgres.app will prompt you to trust the specific program
+   > - After allowing access once, it won't ask again for that program
 
 3. Configure your `$PATH` to use the included command line tools (optional):
    ```bash
@@ -143,6 +146,8 @@ You can feel free to download Postgres however you want, but the way we have all
 ### Other
 
 You may install it with Docker, or directly through [postgresql.com](https://postgresql.com) if you would like. While there are no directions I can directly offer to you, there are some very good tutorials online on how to do so.
+
+If you would like to use Docker, I can refer you to Patina's documentation for setting up Docker which you can find [here](https://github.com/arklian/patina/blob/main/docs/postgres-on-docker.md)
 
 ## Viewer
 
