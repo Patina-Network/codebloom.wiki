@@ -6,6 +6,8 @@
   - [IntelliJ](#intellij)
   - [Neovim](#neovim)
 - [Database](#database)
+  - [MacOS + Postgres.app](#macos--postgresapp)
+  - [Other](#macos--other)
 - [Secrets](#Secrets)
 
 # Prerequisites
