@@ -1,4 +1,4 @@
-[Home](/)
+[Home](/tahminator/codebloom/wiki)
 <details>
   <summary>Click to expand</summary>
 
