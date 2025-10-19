@@ -1,5 +1,5 @@
 > [!CAUTION]
-> Wiki is currently being written. Expect lots of broken links and outdated/incorrect information.
+> Wiki is currently being written. Apologies in advances for lots of broken links and outdated/incorrect information.
 
 ## What is CodeBloom?
 
