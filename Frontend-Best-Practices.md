@@ -1,3 +1,23 @@
+- [Routing](#routing)
+  - [General Rules](#general-rules)
+  - [Dynamic Routes](#dynamic-routes)
+  - [Private Folders](#private-folders)
+  - [Examples](#examples)
+- [Naming Conventions](#naming-conventions)
+  - [TypeScript Files](#typescript-files)
+  - [Function Naming](#function-naming)
+- [Folder Naming Conventions](#folder-naming-conventions)
+- [Separation of Concerns](#separation-of-concerns)
+- [React Query](#react-query)
+- [Comments](#comments)
+- [Styling](#styling)
+- [Typesafety](#typesafety)
+  - [`schema.ts`](#schemats)
+  - [ApiURL](#apiurl)
+    - [Intent and Usage](#intent-and-usage)
+    - [POST Request Example](#post-request-example)
+    - [Dynamic Path Example](#dynamic-path-example)
+
 # Best practices
 
 ## Routing
