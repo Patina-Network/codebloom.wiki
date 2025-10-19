@@ -1,6 +1,10 @@
+> [!NOTE]
+> Link to Justfile can be found [here](/tahminator/codebloom/tree/main/Justfile)
+
 # Shared
 
 `just dev` - Will run both the backend and frontend development server at the same time.
+`just devd` - Will run both the backend and frontend development server at the same time, but the backend will be in debug mode. See `just backend-dev-debug`.
 
 # Frontend
 
@@ -11,7 +15,7 @@
 `just frontend-dev` - Will only startup the frontend Vite dev server.
 
 `just types-gen` - Regenerate the `schema.ts` file.
-> [!NOTE]
+> [!WARNING]
 > The backend must be running
 
 `just frontend-test` - Run the entire frontend test suite - linters, autoformatters, typechecking, etc
@@ -22,6 +26,8 @@
 
 `just backend-dev` - Will only startup the backend Spring dev server.
 
+`just backend-dev-debug` - Will only startup the backend Spring dev server, but will wait for a JVM debugger to attach to port 5005 first.
+
 `just backend-test` - Run Checkstyle and then the full test suite.
 
 # React Email
@@ -29,5 +35,5 @@
 `just email-dev` - Run the React Email dev server.
 
 `just email-gen` - Will run `email/email.sh` which will build all React Email components into HTML and pass them into the backend's static folder.
-> [!NOTE]
+> [!WARNING]
 > This mainly used in development.
