@@ -17,10 +17,12 @@
 ### Backend
 * [Database Repository Best Practices](/tahminator/codebloom/wiki/Database-Repository-Best-Practices)
 * [Leetcode Client](/tahminator/codebloom/wiki/Leetcode-Client)
+* [Generators](/tahminator/codebloom/wiki/Generators)
 
 <!-- -->
 
 ### React Email
+* [Docs](/tahminator/codebloom/wiki/React-Email-Docs)
 
 <!-- -->
 
