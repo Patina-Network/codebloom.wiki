@@ -4,10 +4,10 @@
 
 # Intro
 
-[`ReactEmailClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/client/ReactEmailClient.java) is the wrapper that allows the backend to use React Email templates. 
+[`ReactEmailClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/template/ReactEmailClient.java) is the wrapper that allows the backend to use React Email templates. 
 
 > [!NOTE]
-> Find [`ReactEmailClientImpl.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/client/ReactEmailClientImpl.java) here
+> Find [`ReactEmailClientImpl.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/template/ReactEmailClientImpl.java) here
 
 # Implementation
 
