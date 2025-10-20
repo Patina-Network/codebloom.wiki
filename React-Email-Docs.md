@@ -52,4 +52,4 @@ const html = await pretty(await render(<MyTemplate />));
 console.log(html);
 ```
 
-Instead, we use the [React Email CLI](https://react.email/docs/cli) to export the templates as regular HTML files. These files are then copied into the `static` directory of our backend, after which the backend will handle the implementation from there (read about it here)
+Instead, we use the [React Email CLI](https://react.email/docs/cli) to export the templates as regular HTML files. These files are then copied into the `static` directory of our backend, after which the backend will handle the implementation from there ([read about it here](/tahminator/codebloom/wiki/React-Email-Client))
