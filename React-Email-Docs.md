@@ -1,3 +1,9 @@
+- [Introduction](#introduction)
+- [Development](#development)
+- [Best Practices](#best-practices)
+- [Examples](#examples)
+- [Implementation](#implementation)
+
 # Introduction
 
 React Email allows you to create pretty email templates using React JSX.
