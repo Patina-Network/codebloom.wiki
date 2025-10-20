@@ -1,3 +1,7 @@
+- [Intro](#intro)
+- [Implementation](#implementation)
+- [Examples](#examples)
+
 # Intro
 
 [`ReactEmailClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/client/ReactEmailClient.java) is the wrapper that allows the backend to use React Email templates. 
