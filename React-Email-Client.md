@@ -12,3 +12,8 @@
 1. This will then be passed into `JSoup` so we can use DOM operations to insert our variables into the template.
 
 1. Once complete, we will then return the modified template back as a string.
+
+# Examples
+
+- [`ReactEmailClientTest.java`](https://github.com/tahminator/codebloom/blob/main/src/test/java/com/patina/codebloom/reactEmail/ReactEmailClientTest.java)
+- [`AuthController.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/api/auth/AuthController.java#L122-L168) where the school email template is used to send school verification emails
