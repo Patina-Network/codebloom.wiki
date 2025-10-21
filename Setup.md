@@ -15,7 +15,7 @@
 # Prerequisites
 
 The following general software needs to be installed on your local machine:
-1. `JDK 21` - We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
+1. `JDK 25` - We use `openjdk`, but feel free to use `coretto` or any other distribution if you would like. 
 1. `maven` - Package manager to manage all our Java dependencies
 1. `just` - The runner for `Justfiles`, which we use to consolidate our run commands.
 1. `dotenvx` - Used to load environment variables from the root `.env` file.
@@ -27,9 +27,9 @@ The following general software needs to be installed on your local machine:
 
 The following instructions are using `homebrew` ([install instructions here](https://brew.sh/)), but it is not a requirement; you can follow along by installing all packages manually (though we would recommend against it).
 
-1. Install `openjdk@21`:
+1. Install `openjdk@25` (aliased to `openjdk`):
    ```bash
-   brew install openjdk@21
+   brew install openjdk
    ```
 
 1. Install `maven`:
