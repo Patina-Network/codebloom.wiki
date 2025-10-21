@@ -8,3 +8,4 @@
 * [Codebloom - Swagger Documentation](https://codebloom.patinanetwork.org/swagger-ui/index.html) ↗
 * [Codebloom - Staging](https://stg.codebloom.patinanetwork.org) ↗
 * [Codebloom - Staging - Swagger Documentation](https://stg.codebloom.patinanetwork.org/swagger-ui/index.html) ↗
+* [Public Taskboard](https://codebloom.notion.site) ↗
