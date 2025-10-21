@@ -4,7 +4,6 @@
 * [Feature Docs](/tahminator/codebloom/wiki/Feature-Docs)
 * [Contributing](/tahminator/codebloom/wiki/Contributing)
 
-  ##### Quick Links
 
 * [Codebloom](https://codebloom.patinanetwork.org) ↗
 * [Codebloom - Swagger Documentation](https://codebloom.patinanetwork.org/swagger-ui/index.html) ↗
