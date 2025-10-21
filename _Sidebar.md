@@ -3,3 +3,10 @@
 * [Technical Docs](/tahminator/codebloom/wiki/Technical-Docs)
 * [Feature Docs](/tahminator/codebloom/wiki/Feature-Docs)
 * [Contributing](/tahminator/codebloom/wiki/Contributing)
+
+  ##### Quick Links
+
+* [Codebloom](https://codebloom.patinanetwork.org) ↗
+* [Codebloom - Swagger Documentation](https://codebloom.patinanetwork.org/swagger-ui/index.html) ↗
+* [Codebloom - Staging](https://stg.codebloom.patinanetwork.org) ↗
+* [Codebloom - Staging - Swagger Documentation](https://stg.codebloom.patinanetwork.org/swagger-ui/index.html) ↗
