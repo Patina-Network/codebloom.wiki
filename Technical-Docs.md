@@ -20,6 +20,7 @@
   ##### Clients
 * [Leetcode Client](/tahminator/codebloom/wiki/Leetcode-Client)
 * [React Email Client](/tahminator/codebloom/wiki/React-Email-Client)
+* [Authentication](/tahminator/codebloom/wiki/Authentication)
 
 <!-- -->
 
