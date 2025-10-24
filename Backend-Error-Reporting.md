@@ -8,7 +8,7 @@ Codebloom has a hand-rolled error reporter that will report certain logs and err
     - [`.log`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/reporter/Reporter.java#L73-L100) is used for non-errors that need to be reported back to the server. We mainly use this for tracking odd behaviors or suspicious activity that may not be an error.
     - [`.error`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/reporter/Reporter.java#L44-L71) is used to report any errors back to the server. We use this to raise an indicator to the dev team that something is wrong when it likely shouldn't be. We have logic that will automatically call `.error` on any [controller exceptions](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/utilities/exception/ControllerExceptionHandler.java#L30-L43) or [task scheduler](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/utilities/exception/ScheduledTaskExceptionHandler.java#L29-L48) (aka any background services).
 
-- [`ThrottledReporter.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/reporter/Reporter.java) is a rate limited version of the Reporter class.
+- [`ThrottledReporter.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/reporter/Reporter.java) is a rate-limited version of the Reporter class, which exposes the same functions but limits how often they can be called
 
 # Examples
 
