@@ -31,3 +31,23 @@ Codebloom has a hand-rolled error reporter that will report certain logs and err
 ```
 
 [Link to ThrottledReporter example](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/submissions/SubmissionsHandler.java#L131-L148)
+```
+            throttledReporter.log(Report.builder()
+                                            .data(String.format("""
+                                                Score Distribution Report
+
+                                                Leetcode Username: %s
+                                                Difficulty: %s (%d pts)
+                                                Acceptance Rate: %.2f
+                                                Question Multiplier: %.2f
+                                                Total: %d
+                                                """,
+                                                user.getLeetcodeUsername(),
+                                                leetcodeQuestion.getDifficulty(),
+                                                basePoints,
+                                                leetcodeQuestion.getAcceptanceRate(),
+                                                multiplier,
+                                                points
+                                                ))
+                                            .build());
+```
