@@ -31,3 +31,10 @@
 
 ### Infrastructure & CI
 
+<!-- -->
+
+## Database
+
+* [Migrations](/tahminator/codebloom/wiki/Migrations)
+
+
