@@ -28,5 +28,4 @@ Codebloom has a hand-rolled error reporter that will report certain logs and err
     }
 ```
 
-[Link to ThrottledReporter example]
-(https://github.com/tahminator/codebloom/src/main/java/com/patina/codebloom/common/submissions/SubmissionsHandler.java#L131-L148)
+[Link to ThrottledReporter example](https://github.com/tahminator/codebloom/src/main/java/com/patina/codebloom/common/submissions/SubmissionsHandler.java#L131-L148)
