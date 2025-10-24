@@ -1,3 +1,4 @@
+- [Commands](#commands)
 - [Versioned Migrations](#versioned-migrations)
   - [Explanation](#explanation)
   - [Naming Scheme](#naming-scheme)
@@ -7,6 +8,15 @@
   - [Explanation](#explanation-1)
   - [Requirements](#requirements-1)
   - [Examples](#examples-1)
+
+# Commands
+
+To migrate your local database using your root `.env`, you can simply run:
+
+```bash
+just migrate
+```
+
 
 # Versioned Migrations
 
