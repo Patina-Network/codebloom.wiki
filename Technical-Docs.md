@@ -11,6 +11,7 @@
 
 ### Frontend
 * [Read about how we used our backend's OpenAPI schema on the frontend to enforce type-safety across the stack](/tahminator/codebloom/wiki/Frontend-Best-Practices#typesafety)
+* [Error Reporting](/tahminator/codebloom/wiki/Frontend-Error-Reporting)
 
 <!-- -->
 
@@ -21,6 +22,7 @@
   ##### Clients
 * [Leetcode Client](/tahminator/codebloom/wiki/Leetcode-Client)
 * [React Email Client](/tahminator/codebloom/wiki/React-Email-Client)
+* [Error Reporting](/tahminator/codebloom/wiki/Backend-Error-Reporting)
 
 <!-- -->
 
