@@ -10,7 +10,7 @@ Codebloom has a hand-rolled error reporter that will report certain logs and err
 - [`ReporterController.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/api/reporter/ReporterController.java) allows us to ingest errors from our endpoint. The endpoints have basic CSRF protections via checking the `Origin` header.
    - [`/api/reporter/error`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/api/reporter/ReporterController.java#L57-L70) is the endpoint used to ingest errors from the frontend which will be sent to the server.
    - [`/api/reporter/log`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/api/reporter/ReporterController.java#L57-L70) is the endpoint used to ingest logs from the frontend which will be sent to the server.
-- [`ThrottledReporter.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/reporter/throttled/ThrottledReporter.java) is a rate-limited version of the Reporter class, which exposes the same functions but limits how often they can be called.
+- [`ThrottledReporter.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/reporter/throttled/ThrottledReporter.java) is a rate-limited version of the Reporter class, which exposes the same functions but limits how often they can be called. Meant to be used for randomly-selected high-traffic logging.
 
 # Examples
 
