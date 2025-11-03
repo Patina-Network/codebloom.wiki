@@ -12,9 +12,9 @@
       - [Other](#other)
     - [Viewer](#viewer)
   - [Redis](#redis)
-    - [Installation](#installation)
-      - [Other](#other)
-    - [Viewer](#viewer)
+    - [Installation](#installation-1)
+      - [Homebrew](#homebrew)
+    - [Viewer](#viewer-1)
 - [Secrets](#Secrets)
 
 # Prerequisites
@@ -158,7 +158,7 @@ If you would like to use Docker, I can refer you to Patina's documentation for s
 
 ### Viewer
 
-You can feel free to use any viewer you want, but we would recommend [DBeaver](https://dbeaver.io/) or [PGAdmin](https://www.pgadmin.org/)
+You can feel free to use any viewer you want, but we would recommend [DataGrip](https://www.jetbrains.com/datagrip/) which is free for all non-commercial use.
 
 ## Redis
 
@@ -191,6 +191,10 @@ You can feel free to download Redis however you want, but the way we have all ch
    redis://localhost:6379/0
    ```
    > **NOTE**: By default, Redis has 16 databases (the number after the slash) from 0-15.
+
+### Viewer
+
+You can feel free to use any viewer you want, but we would recommend [DataGrip](https://www.jetbrains.com/datagrip/) which is free for all non-commercial use.
 
 # Secrets
 
