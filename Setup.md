@@ -156,6 +156,38 @@ If you would like to use Docker, I can refer you to Patina's documentation for s
 
 You can feel free to use any viewer you want, but we would recommend [DBeaver](https://dbeaver.io/) or [PGAdmin](https://www.pgadmin.org/)
 
+## Redis
+
+We currently use Redis 7 in production, but feel free to use a different version (although you may run into some compatibility issues).
+
+### Installation
+
+You can feel free to download Redis however you want, but the way we have all chose to set it up is with Homebrew.
+
+#### Homebrew
+
+1. Install `redis` through `homebrew`
+   ```bash
+   brew install redis
+   ```
+
+2. To launch the redis server, you can simply run the following command to run the server:
+   ```bash
+   redis-server
+   ```
+   > **NOTE**: This will launch the server in the foreground (when the terminal is closed, the Redis server will be closed). 
+   > 
+   > If you would like to automatically launch the server in the background (as soon as your machine is on and you are logged in), you can run this command:
+    ```bash
+     brew services start redis
+     ```
+
+3. The default Redis URI for Homebrew installations is simply:
+   ```bash
+   redis://localhost:6379/0
+   ```
+   > **NOTE**: By default, Redis has 16 databases (the number after the slash) from 0-15.
+
 # Secrets
 
 You can speed up the setup process by making a copy of `.env.example` to `.env`.
