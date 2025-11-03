@@ -46,6 +46,8 @@
 
 `just backend-test` - Run Checkstyle and then the full test suite.
 
+`just backend-coverage` - Runs `just backend-test` and opens up the JaCoCo test coverage page in your default browser.
+
 # React Email
 
 `just email-dev` - Run the React Email dev server.
