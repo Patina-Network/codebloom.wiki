@@ -11,6 +11,10 @@
       - [MacOS + Postgres.app](#macos--postgresapp)
       - [Other](#other)
     - [Viewer](#viewer)
+  - [Redis](#redis)
+    - [Installation](#installation)
+      - [Other](#other)
+    - [Viewer](#viewer)
 - [Secrets](#Secrets)
 
 # Prerequisites
