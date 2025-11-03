@@ -6,10 +6,11 @@
   - [IntelliJ](#intellij)
   - [Neovim](#neovim)
 - [Database](#database)
-  - [Installation](#installation)
-    - [MacOS + Postgres.app](#macos--postgresapp)
-    - [Other](#other)
-  - [Viewer](#viewer)
+  - [Postgres](#postgres)
+    - [Installation](#installation)
+      - [MacOS + Postgres.app](#macos--postgresapp)
+      - [Other](#other)
+    - [Viewer](#viewer)
 - [Secrets](#Secrets)
 
 # Prerequisites
@@ -119,13 +120,15 @@ There is a [.lazy.lua](https://github.com/tahminator/codebloom/tree/main/.lazy.l
 
 # Database
 
+## Postgres
+
 We currently use Postgres 16 locally to match production (but some members of the team have used 17 locally with no issues).
 
-## Installation
+### Installation
 
 You can feel free to download Postgres however you want, but the way we have all chose to set it up is with [Postgres.app](https://postgresapp.com) on MacOS.
 
-### MacOS + Postgres.app
+#### MacOS + Postgres.app
 
 1. Install `postgresapp` through `homebrew` (or the website if you would prefer to do so)
    ```bash
@@ -143,13 +146,13 @@ You can feel free to download Postgres however you want, but the way we have all
    echo /Applications/Postgres.app/Contents/Versions/latest/bin | sudo tee /etc/paths.d/postgresapp
    ```
 
-### Other
+#### Other
 
 You may install it with Docker, or directly through [postgresql.com](https://postgresql.com) if you would like. While there are no directions I can directly offer to you, there are some very good tutorials online on how to do so.
 
 If you would like to use Docker, I can refer you to Patina's documentation for setting up Docker which you can find [here](https://github.com/arklian/patina/blob/main/docs/postgres-on-docker.md)
 
-## Viewer
+### Viewer
 
 You can feel free to use any viewer you want, but we would recommend [DBeaver](https://dbeaver.io/) or [PGAdmin](https://www.pgadmin.org/)
 
