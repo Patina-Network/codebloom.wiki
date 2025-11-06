@@ -2,6 +2,7 @@
 
 * [Setup](/tahminator/codebloom/wiki/Setup)
 * [Developer Commands](/tahminator/codebloom/wiki/Developer-Commands)
+* [Secrets](/tahminator/codebloom/wiki/Secrets)
 
 ### Best Practices
 * [Frontend Best Practices](/tahminator/codebloom/wiki/Frontend-Best-Practices)
