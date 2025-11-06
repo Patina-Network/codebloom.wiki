@@ -2,9 +2,7 @@
   - [Install gpg](#install-gpg)
   - [Install git-crypt](#install-git-crypt)
 - [New Codebloom Developer (Needs Access)](#new-codebloom-developer-needs-access)
-  - [Generate a GPG Key Automatically](#generate-a-gpg-key-automatically)
 - [Existing Codebloom Developer (Has Access)](#existing-codebloom-developer-has-access)
-  - [Add New User to git-crypt](#add-new-user-to-git-crypt)
 
 # Prerequisites
 
