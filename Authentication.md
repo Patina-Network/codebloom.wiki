@@ -49,15 +49,13 @@ You may use the [`Protected`](https://github.com/tahminator/codebloom/tree/main/
 @RequestMapping("/api")
 public class ApiController {
 
-    @Protected
     @PostMapping("/any-user")
-    public ResponseEntity<ApiResponder<Empty>> apiAnyUser(final AuthenticationObject authenticationObject) {
+    public ResponseEntity<ApiResponder<Empty>> apiAnyUser(@Protected final AuthenticationObject authenticationObject) {
         User user = authenticationObject.getUser(); // guaranteed for user to exist at this line.
     }
 
-    @Protected(admin = true)
     @PostMapping("/admin-only")
-    public ResponseEntity<ApiResponder<Empty>> apiForAdmins(final AuthenticationObject authenticationObject) {
+    public ResponseEntity<ApiResponder<Empty>> apiForAdmins(@Protected(admin = true) final AuthenticationObject authenticationObject) {
         User user = authenticationObject.getUser(); // guaranteed for an admin user to exist at this line.
     }
 }
