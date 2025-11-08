@@ -26,6 +26,12 @@ If you don't have access to environment secrets yet, you need to generate a publ
 just git-crypt-generate-key
 ```
 
+After getting access, 
+  from your main branch:
+  run: git pull 
+  then run
+  git-crypt unlock
+
 and follow the instructions inside the script.
 
 # Existing Codebloom Developer (has access)
@@ -36,4 +42,5 @@ Once the new developer has generated a key, please run:
 just git-crypt-add-user
 ```
 
-and follow the instructions inside the script.
+and follow the instructions inside the script. 
+
