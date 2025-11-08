@@ -28,9 +28,16 @@ just git-crypt-generate-key
 
 After getting access, 
   from your main branch:
-  run: git pull 
-  then run
+  run: 
+  ```
+  git pull 
+  ```
+  then run:
+  ```
   git-crypt unlock
+  ```
+
+  
 
 and follow the instructions inside the script.
 
