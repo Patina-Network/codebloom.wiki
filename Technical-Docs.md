@@ -34,6 +34,7 @@
 
 ### Infrastructure & CI
 * [Commands](/tahminator/codebloom/wiki/CI-Commands)
+* [GitHub Actions](/tahminator/codebloom/wiki/GitHub-Actions)
 
 <!-- -->
 
@@ -41,5 +42,3 @@
 
 * [Overview](/tahminator/codebloom/wiki/Database-Overview)
 * [Migrations](/tahminator/codebloom/wiki/Migrations)
-
-
