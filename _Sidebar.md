@@ -3,7 +3,7 @@
 * [Setup](/tahminator/codebloom/wiki/Setup)
 * [Developer Commands](/tahminator/codebloom/wiki/Developer-Commands)
 * [Secrets](/tahminator/codebloom/wiki/Secrets)
-  #### Other
+  ##### Other
 * [Technical Docs](/tahminator/codebloom/wiki/Technical-Docs)
 * [Feature Docs](/tahminator/codebloom/wiki/Feature-Docs)
 * [Contributing](/tahminator/codebloom/wiki/Contributing)
