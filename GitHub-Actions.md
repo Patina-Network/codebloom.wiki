@@ -156,7 +156,7 @@ The full implementation can be found in [`.github/composite/load-secrets/action.
               with:
                 GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
                 GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-                UNLOAD_ENVIRONMENTS: ci,production
+                UNLOAD_ENVIRONMENTS: ci,production # will load .env.ci, .env.production
 
             - name: Install doctl
               uses: digitalocean/action-doctl@v2
