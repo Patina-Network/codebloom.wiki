@@ -1,0 +1,272 @@
+- [Workflow Actions](#workflow-actions)
+  - [CI/CD](#cicd)
+    - [Jobs](#jobs)
+    - [Implementation](#implementation)
+  - [Deploying to staging](#deploying-to-staging)
+    - [Jobs](#jobs-1)
+    - [How to trigger deployment](#how-to-trigger-deployment)
+    - [Gotchas during development](#gotchas-during-development)
+    - [Implementation](#implementation-1)
+  - [Slash Command Dispatch](#slash-command-dispatch)
+    - [Implementation](#implementation-2)
+  - [Approvals](#approvals)
+    - [Examples](#examples)
+    - [Implementation](#implementation-3)
+- [Composite Actions](#composite-actions)
+  - [Load Secrets](#load-secrets)
+    - [Implementation](#implementation-4)
+    - [Example](#example)
+- [Scripts](#scripts)
+  - [build-image.sh](#build-imagesh)
+    - [Implementation](#implementation-5)
+  - [load-secrets.sh](#load-secretssh)
+    - [Implementation](#implementation-6)
+  - [local-db.sh](#local-dbsh)
+    - [Implementation](#implementation-7)
+  - [run-backend-instance.sh](#run-backend-instancesh)
+    - [Implementation](#implementation-8)
+  - [run-backend-tests.sh](#run-backend-testssh)
+    - [Implementation](#implementation-9)
+  - [run-frontend-tests.sh](#run-frontend-testssh)
+    - [Implementation](#implementation-10)
+  - [transform-yaml-with-env.sh](#transform-yaml-with-envsh)
+    - [Implementation](#implementation-11)
+
+# Workflow Actions
+
+## `CI/CD`
+
+This is the main CI/CD file which is responsible for the following:
+
+### Jobs
+
+- Running backend tests
+  - Compilation test
+  - Run Checkstyle for formatting
+  - Run automated tests using the `ci` profile
+  - Generate a test coverage report as a PR comment
+- Running frontend tests
+  - This includes linting, styling, formatting, typechecks, and more
+- Test build a Docker image
+  - This will not be uploaded to the registry
+    > [!NOTE]
+    > If you would like to test a deployment, you may refer to [`Deploy to staging`](#Deploying-to-staging)
+- Validate database schema
+  - This task will log into the `production-ro` user in the production database and ensure that no previous database schemas were changed or modified in anyway that will cause a schema drift.
+    > [!NOTE]
+    > This will *NOT* migrate the production database.
+
+The following jobs will only run once merged into the `main` branch:
+- Build Docker image
+  - This will be uploaded to the registry and marked under the `latest` tag for production.
+- Redeploy to DigitalOcean, which does the following:
+  - Migrate the production database if there are any new migrations
+  - Transform the production app spec (read more about our DigitalOcean integration [here](/tahminator/codebloom/wiki/DigitalOcean) by adding all environment secrets from `.env.production`
+  - Trigger a brand new redeployment, and keep polling the DO API until the deployment reaches the `ACTIVE` state.
+
+### Implementation
+
+You can find the implementation here at [`.github/workflows/ci-cd.yml`](/tahminator/codebloom/blob/main/.github/workflows/ci-cd.yml#L1-L1)
+
+## `Deploying to staging`
+
+This actions allows developers to deploy to our shared staging environment at [stg.codebloom.patinanetwork.org](https://stg.codebloom.patinanetwork.org).
+
+### Jobs 
+
+- Send a message to the PR that triggered the deployment indicating that the process to stage deployment has started
+- If the staging image has been built before under `staging-{sha}`, promote that image to be `staging-latest` and skip ahead to the redeployment job.
+- Running backend tests
+  - Compilation test
+  - Run Checkstyle for formatting
+  - Run automated tests using the `ci` profile
+  - Generate a test coverage report as a PR comment
+- Running frontend tests
+  - This includes linting, styling, formatting, typechecks, and more
+- Build a Docker image
+  - This will be uploaded to the registry `staging-latest` for deployment
+- Validate database schema
+  - This task will log into the `staging-ro` user in the staging database and ensure that no previous database schemas were changed or modified in anyway that will cause a schema drift.
+    > [!NOTE]
+    > This will *NOT* migrate the staging database.
+- Redeploy to DigitalOcean, which does the following:
+  - Migrate the staging database if there are any new migrations
+  - Transform the staging app spec (read more about our DigitalOcean integration [here](/tahminator/codebloom/wiki/DigitalOcean) by adding all environment secrets from `.env.staging`
+  - Trigger a brand new redeployment, and keep polling the DO API until the deployment reaches the `ACTIVE` state.
+
+### How to trigger deployment
+
+All PRs must be tested in our staging environment to make sure that it won’t break anything (if there’s a reason it cannot be tested in staging, it must be indicated in the PR description).
+
+To trigger deployment to staging, you just have to comment `/deploy` as a comment in the PR.
+> [!NOTE]
+> It should be a regular comment inside of the first page of the PR; writing the command as a review on a file or line(s) will not trigger deployment.
+
+### Gotchas during development
+
+> [!WARNING]
+> If you make a PR with changes to `deploy-stg.yaml` inside of PR, it **will not use the new changes**. That's because `repository_dispatch` (slash command trigger) will only use the latest changes from the `main` branch. 
+> However, there is a solution: on your local machine you can run `ci-test-stg {pr_name} {pr_id}`. However, this command has some gotchas so please reach out to [@tahminator](/tahminator) to help you utilizing the command.
+
+### Implementation
+
+You can find the implementation at [`.github/workflows/slash.yml`](/tahminator/codebloom/blob/main/.github/workflows/slash.yml#L1-L1).
+
+## `Slash Command Dispatch`
+
+This GitHub Action is used to dispatch slash commands. 
+
+### Implementation
+
+You can find the implementation at [`.github/workflows/slash.yml`](/tahminator/codebloom/blob/main/.github/workflows/slash.yml#L1-L1).
+
+## `Approvals`
+
+Approvals is a custom GitHub Action that defines custom behaviors for approvals. For example, we have a two-step approval process:
+
+Step 1) Get preliminary review & approval by [angelayu0530](/angelayu0530/)
+Step 2) Get Final review & approval by [tahminator](/tahminator/)
+
+This action allows us to do that by calculating how many approvals are needed (or no longer needed) and push a new check to the PR indicating it's status.
+
+### Examples
+
+<img width="814" height="51" alt="image" src="https://github.com/user-attachments/assets/b3a9dcdc-1461-4fba-9ebe-a146e4938b24" />
+<img width="824" height="43" alt="image" src="https://github.com/user-attachments/assets/684a80d7-b691-488d-b62d-3eaceea29d0f" />
+
+### Implementation
+
+You can find the implementation at [`.github/workflows/approval.yml`](/tahminator/codebloom/blob/main/.github/workflows/approval.yml#L1-L1).
+
+# Composite Actions
+
+## `Load Secrets`
+
+This composite action can be used to decrypt secrets and load them into the environment for the given job (as well as mask all secrets to avoid accidental leakages).
+
+### Implementation
+
+The full implementation can be found in [`.github/composite/load-secrets/action.yml`](https://github.com/tahminator/codebloom/blob/main/.github/composite/load-secrets/action.yml)
+
+### Example
+
+```yaml
+            - name: Load secrets
+              uses: ./.github/composite/load-secrets
+              with:
+                GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+                GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+                UNLOAD_ENVIRONMENTS: ci,production
+
+            - name: Install doctl
+              uses: digitalocean/action-doctl@v2
+              with:
+                token: ${{ env.DIGITAL_OCEAN_PAT }} # loaded from the previous action
+
+```
+
+# Scripts
+
+These scripts are used within CI to help share logic between actions.
+
+While you may run these scripts on your local machine, their behavior may be unexpected depending on your OS or your environment. If you need help running these scripts locally, please reach out to [@tahminator](/tahminator).
+
+## build-image.sh
+
+This script is used to build and optionally push Docker images for the application. It:
+
+- Sets up the local database and backend instance for testing
+- Runs frontend tests to ensure code quality
+- Builds multi-platform Docker images with multiple tags (latest, timestamp, git SHA)
+- Can either push to registry or load locally based on DOCKER_UPLOAD environment variable
+- Requires DOCKER_HUB_PAT for authentication
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/build-image.sh\](https://github.com/tahminator/codebloom/blob/main/.github/scripts/build-image.sh).
+
+## load-secrets.sh
+
+This script loads encrypted environment variables from specified .env files and makes them available to GitHub Actions:
+
+- Unlocks git-crypt to access encrypted files
+- Loads environment variables from files specified in UNLOAD_ENVIRONMENTS
+- Automatically masks sensitive values in GitHub Actions logs
+- Excludes common system variables from masking (PATH, HOME, etc.)
+- Exports all loaded variables to $GITHUB_ENV
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/load-secrets.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/load-secrets.sh).
+
+## local-db.sh
+
+This script provides functions for managing a local PostgreSQL database in Docker:
+
+- db_startup(): Creates and starts a PostgreSQL 16 container on port 5440
+- db_cleanup(): Stops and removes the database container
+- Automatically runs Flyway migrations after database startup
+- Sets appropriate environment variables for database connection
+- Includes health checks to ensure database is ready before proceeding
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/local-db.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/local-db.sh).
+
+## run-backend-instance.sh
+
+This script manages the Spring Boot backend application:
+
+- backend_startup(): Starts the backend with the ci profile in the background
+- backend_cleanup(): Stops the backend process and displays logs
+- Performs health checks by polling the /api endpoint
+- Logs all output to backend.log for debugging
+- Stores process ID for proper cleanup
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/run-backend-instance.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-backend-instance.sh).
+
+## run-backend-tests.sh
+
+This comprehensive script runs the full backend test suite:
+
+- Compiles the application and runs Checkstyle formatting checks
+- Installs Playwright dependencies for browser testing
+- Sets up email service dependencies
+- Starts local database and runs all tests with the ci profile
+- Includes proper cleanup of all resources
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/run-backend-tests.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-backend-tests.sh).
+
+## run-frontend-tests.sh
+
+This script runs the complete frontend test suite:
+
+- Sets up local database and backend instance
+- Installs frontend dependencies with pnpm
+- Generates TypeScript types from backend API
+- Runs all frontend tests including linting, styling, and unit tests
+- Ensures proper cleanup of all services
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/run-frontend-tests.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-frontend-tests.sh).
+
+
+## transform-yaml-with-env.sh
+
+This utility script transforms DigitalOcean app specs with environment variables:
+
+- Takes an app spec YAML file and environment file as input
+- Parses environment variables and converts them to DigitalOcean format
+- Sets all variables as secrets with RUN_AND_BUILD_TIME scope
+- Uses yq to safely modify YAML structure
+- Provides feedback on number of variables processed
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/transform-yaml-with-env.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/transform-yaml-with-env.sh).
+
