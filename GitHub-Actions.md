@@ -17,19 +17,19 @@
     - [Implementation](#implementation-4)
     - [Example](#example)
 - [Scripts](#scripts)
-  - [build-image.sh](#build-imagesh)
+  - [`build-image.sh`](#build-imagesh)
     - [Implementation](#implementation-5)
-  - [load-secrets.sh](#load-secretssh)
+  - [`load-secrets.sh`](#load-secretssh)
     - [Implementation](#implementation-6)
-  - [local-db.sh](#local-dbsh)
+  - [`local-db.sh`](#local-dbsh)
     - [Implementation](#implementation-7)
-  - [run-backend-instance.sh](#run-backend-instancesh)
+  - [`run-backend-instance.sh`](#run-backend-instancesh)
     - [Implementation](#implementation-8)
-  - [run-backend-tests.sh](#run-backend-testssh)
+  - [`run-backend-tests.sh`](#run-backend-testssh)
     - [Implementation](#implementation-9)
-  - [run-frontend-tests.sh](#run-frontend-testssh)
+  - [`run-frontend-tests.sh`](#run-frontend-testssh)
     - [Implementation](#implementation-10)
-  - [transform-yaml-with-env.sh](#transform-yaml-with-envsh)
+  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
     - [Implementation](#implementation-11)
 
 # Workflow Actions
@@ -171,7 +171,7 @@ These scripts are used within CI to help share logic between actions.
 
 While you may run these scripts on your local machine, their behavior may be unexpected depending on your OS or your environment. If you need help running these scripts locally, please reach out to [@tahminator](/tahminator).
 
-## build-image.sh
+## `build-image.sh`
 
 This script is used to build and optionally push Docker images for the application. It:
 
@@ -183,9 +183,9 @@ This script is used to build and optionally push Docker images for the applicati
 
 ### Implementation
 
-You can find the implementation at [`.github/scripts/build-image.sh\](https://github.com/tahminator/codebloom/blob/main/.github/scripts/build-image.sh).
+You can find the implementation at [`.github/scripts/build-image.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/build-image.sh).
 
-## load-secrets.sh
+## `load-secrets.sh`
 
 This script loads encrypted environment variables from specified .env files and makes them available to GitHub Actions:
 
@@ -199,7 +199,7 @@ This script loads encrypted environment variables from specified .env files and 
 
 You can find the implementation at [`.github/scripts/load-secrets.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/load-secrets.sh).
 
-## local-db.sh
+## `local-db.sh`
 
 This script provides functions for managing a local PostgreSQL database in Docker:
 
@@ -213,7 +213,7 @@ This script provides functions for managing a local PostgreSQL database in Docke
 
 You can find the implementation at [`.github/scripts/local-db.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/local-db.sh).
 
-## run-backend-instance.sh
+## `run-backend-instance.sh`
 
 This script manages the Spring Boot backend application:
 
@@ -227,7 +227,7 @@ This script manages the Spring Boot backend application:
 
 You can find the implementation at [`.github/scripts/run-backend-instance.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-backend-instance.sh).
 
-## run-backend-tests.sh
+## `run-backend-tests.sh`
 
 This comprehensive script runs the full backend test suite:
 
@@ -241,7 +241,7 @@ This comprehensive script runs the full backend test suite:
 
 You can find the implementation at [`.github/scripts/run-backend-tests.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-backend-tests.sh).
 
-## run-frontend-tests.sh
+## `run-frontend-tests.sh`
 
 This script runs the complete frontend test suite:
 
@@ -256,7 +256,7 @@ This script runs the complete frontend test suite:
 You can find the implementation at [`.github/scripts/run-frontend-tests.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-frontend-tests.sh).
 
 
-## transform-yaml-with-env.sh
+## `transform-yaml-with-env.sh`
 
 This utility script transforms DigitalOcean app specs with environment variables:
 
