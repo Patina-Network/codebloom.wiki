@@ -33,8 +33,8 @@
 <!-- -->
 
 ### Infrastructure & CI
-* [Commands](/tahminator/codebloom/wiki/CI-Commands)
 * [GitHub Actions](/tahminator/codebloom/wiki/GitHub-Actions)
+* [Commands](/tahminator/codebloom/wiki/CI-Commands)
 
 <!-- -->
 
