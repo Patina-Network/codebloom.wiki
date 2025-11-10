@@ -33,7 +33,7 @@
 <!-- -->
 
 ### Infrastructure & CI
-* [Secrets](/tahminator/codebloom/wiki/CI-Secrets)
+* [Commands](/tahminator/codebloom/wiki/CI-Commands)
 
 <!-- -->
 
