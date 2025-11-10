@@ -34,7 +34,7 @@
 
 ### Infrastructure & CI
 * [GitHub Actions](/tahminator/codebloom/wiki/GitHub-Actions)
-* [Commands](/tahminator/codebloom/wiki/CI-Commands)
+* [How to trigger staging deployments](/tahminator/codebloom/wiki/GitHub-Actions#how-to-trigger-deployment)
 
 <!-- -->
 
