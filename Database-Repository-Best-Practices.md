@@ -173,4 +173,4 @@ This document should represent the best practices for writing/creating repositor
 
 5. ## Examples
     - [Lobby table](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/db/repos/lobby/LobbyRepository.java)
-    - [LobbyQuestion table](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/db/lobby/LobbyQuestionRepository.java)
+    - [LobbyQuestion table](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/db/repos/lobby/LobbyQuestionRepository.java)
