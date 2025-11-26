@@ -42,13 +42,14 @@ This document should represent the best practices for writing/creating repositor
         ```java
         @Getter
         @Setter
-        @Jacksonized
         @Builder
         @EqualsAndHashCode
         @ToString
         public class Agent {
             private String id;
             private String name;
+            // Optional indicates that it can be null.
+            private Optional<String> email;
         }
         ```
 
@@ -75,7 +76,7 @@ This document should represent the best practices for writing/creating repositor
              *
              * @param agent - required fields:
              * <ul>
-             * <li>name</li>
+             * <li>id</li>
              * <li>type</li>
              * </ul>
              * optional fields:
@@ -105,6 +106,7 @@ This document should represent the best practices for writing/creating repositor
                     return Agent.builder()
                                 .id(rs.getString("id"))
                                 .name(rs.getString("name"))
+                                .email(Optional.ofNullable(rs.getString("email"))
                                 .build();
                 }
 
@@ -140,7 +142,7 @@ This document should represent the best practices for writing/creating repositor
              * @param agent - overridable fields:
              * <ul>
              * <li>name</li>
-             * <li>type</li>
+             * <li>email</li>
              * </ul>
              */
             boolean updateAgentById(Agent agent);
