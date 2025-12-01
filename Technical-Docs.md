@@ -3,7 +3,7 @@
 * [Setup](/tahminator/codebloom/wiki/Setup)
 * [Developer Commands](/tahminator/codebloom/wiki/Developer-Commands)
 * [Secrets](/tahminator/codebloom/wiki/Secrets)
-* [Postman](/tahminator/codebloom/wiki/Postman)
+* [Testing API Docs](/tahminator/codebloom/wiki/Testing-API-Docs)
 
 ### Best Practices
 * [Frontend Best Practices](/tahminator/codebloom/wiki/Frontend-Best-Practices)
