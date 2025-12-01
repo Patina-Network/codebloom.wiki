@@ -51,4 +51,5 @@ Please have Postman installed.
 
 4. Once authenticated, Postman Interceptor will automatically copy your authentication cookie to your local Postman client, and you can now hit endpoints under your user!
 
+
    <img width="1270" height="754" alt="image" src="https://github.com/user-attachments/assets/739867e9-f426-4434-ae2e-b22f990e68d2" />
