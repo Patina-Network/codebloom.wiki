@@ -6,33 +6,33 @@ Please have Postman installed.
 
 1. Ensure that you deployed your changes to staging within your PR ([read more here](https://github.com/tahminator/codebloom/wiki/GitHub-Actions#how-to-trigger-deployment)). 
 
-1. Inside of Postman, hit the Import button near the top left:
+2. Inside of Postman, hit the Import button near the top left:
 
-  <img width="527" height="160" alt="image" src="https://github.com/user-attachments/assets/dea8a686-ec6f-4cb8-b898-0ed5495d27bd" />
+   <img width="527" height="160" alt="image" src="https://github.com/user-attachments/assets/dea8a686-ec6f-4cb8-b898-0ed5495d27bd" />
 
-1. Inside the input box, enter the following link:
+3. Inside the input box, enter the following link:
 
-  ```
-  https://stg.codebloom.patinanetwork.org/v3/api-docs
+   ```
+   https://stg.codebloom.patinanetwork.org/v3/api-docs
 
-  # or if you're testing things locally
-  http://localhost:8080/v3/api-docs
-  ``` 
+   # or if you're testing things locally
+   http://localhost:8080/v3/api-docs
+   ```
 
    <img width="944" height="585" alt="image" src="https://github.com/user-attachments/assets/34dc58e5-8a8a-43a8-8439-98f1f923541f" />
 
-1. Once it finishes importing the OpenAPI spec, hit `View Import Settings` and set `Folder organization` to `Tags`
+4. Once it finishes importing the OpenAPI spec, hit `View Import Settings` and set `Folder organization` to `Tags`:
 
-  <img width="473" height="116" alt="image" src="https://github.com/user-attachments/assets/a7df2b37-ad9e-49db-8ad7-995afe7090d9" />
-  <img width="661" height="67" alt="image" src="https://github.com/user-attachments/assets/1563b99d-774d-4020-82b3-dcc0aa48f46e" />
+   <img width="473" height="116" alt="image" src="https://github.com/user-attachments/assets/a7df2b37-ad9e-49db-8ad7-995afe7090d9" />
+   <img width="661" height="67" alt="image" src="https://github.com/user-attachments/assets/1563b99d-774d-4020-82b3-dcc0aa48f46e" />
 
-1. You can then hit `Import` and rename the new collection to indicate the environment (e.g `Codebloom dev` or `Codebloom stg`)
+5. You can then hit `Import` and rename the new collection to indicate the environment (e.g. `Codebloom dev` or `Codebloom stg`)
 
-<img width="293" height="481" alt="image" src="https://github.com/user-attachments/assets/0d387d34-6134-43f4-bc23-226519a70c6e" />
+   <img width="293" height="481" alt="image" src="https://github.com/user-attachments/assets/0d387d34-6134-43f4-bc23-226519a70c6e" />
 
 # How to authenticate requests in Postman
 
-> [!NOTE]
+> **NOTE**  
 > These instructions require Google Chrome (or any Chromium based browser)
 
 ## Prerequisites
@@ -43,13 +43,12 @@ Please have Postman installed.
 
 1. Log into Postman Interceptor with the same account that you used to authenticate on your local Postman instance.
 
-1. Hit `Start Capture`
+2. Hit `Start Capture`
 
-<img width="656" height="149" alt="image" src="https://github.com/user-attachments/assets/d200750f-623f-4e16-b730-6a47f362a13b" />
+   <img width="656" height="149" alt="image" src="https://github.com/user-attachments/assets/d200750f-623f-4e16-b730-6a47f362a13b" />
 
+3. Navigate to [stg.codebloom.patinanetwork.org](https://stg.codebloom.patinanetwork.org) and log in as you normally would.
 
-1. Navigate to [stg.codebloom.patinanetwork.org](https://stg.codebloom.patinanetwork.org) and log in as you normally would.
+4. Once authenticated, Postman Interceptor will automatically copy your authentication cookie to your local Postman client, and you can now hit endpoints under your user!
 
-1. Once authenticated, Postman Interceptor will automatically copy your authentication cookie to your local Postman client, and you can now hit endpoints under your user!
-
-<img width="1228" height="720" alt="image" src="https://github.com/user-attachments/assets/df40cb04-86e9-42d9-8e01-c5d1d1726021" />
+   <img width="1228" height="720" alt="image" src="https://github.com/user-attachments/assets/df40cb04-86e9-42d9-8e01-c5d1d1726021" />
