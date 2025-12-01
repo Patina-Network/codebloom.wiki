@@ -41,7 +41,7 @@
 
 # How to authenticate requests in Postman
 
-> **NOTE**  
+> [!NOTE]
 > These instructions require Google Chrome (or any Chromium based browser)
 
 ## Prerequisites
