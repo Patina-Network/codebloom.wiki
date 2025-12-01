@@ -37,4 +37,19 @@ Please have Postman installed.
 
 ## Prerequisites
 
-1. Install Postman Interceptor
+1. Install Postman Interceptor [here](https://chromewebstore.google.com/detail/postman-interceptor/aicmkgpgakddgnaphhhpliifpcfhicfo?hl=en)
+
+## Instructions
+
+1. Log into Postman Interceptor with the same account that you used to authenticate on your local Postman instance.
+
+1. Hit `Start Capture`
+
+<img width="656" height="149" alt="image" src="https://github.com/user-attachments/assets/d200750f-623f-4e16-b730-6a47f362a13b" />
+
+
+1. Navigate to [stg.codebloom.patinanetwork.org](https://stg.codebloom.patinanetwork.org) and log in as you normally would.
+
+1. Once authenticated, Postman Interceptor will automatically copy your authentication cookie to your local Postman client, and you can now hit endpoints under your user!
+
+<img width="1228" height="720" alt="image" src="https://github.com/user-attachments/assets/df40cb04-86e9-42d9-8e01-c5d1d1726021" />
