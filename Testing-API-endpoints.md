@@ -17,6 +17,9 @@
 
    # or if you're testing things locally
    http://localhost:8080/v3/api-docs
+
+   # or prod
+   https://codebloom.patinanetwork.org/v3/api-docs
    ```
 
    <img width="944" height="585" alt="image" src="https://github.com/user-attachments/assets/34dc58e5-8a8a-43a8-8439-98f1f923541f" />
@@ -47,7 +50,7 @@
 
    <img width="656" height="149" alt="image" src="https://github.com/user-attachments/assets/d200750f-623f-4e16-b730-6a47f362a13b" />
 
-3. Navigate to [stg.codebloom.patinanetwork.org](https://stg.codebloom.patinanetwork.org) and log in as you normally would.
+3. Navigate to [stg.codebloom.patinanetwork.org](https://stg.codebloom.patinanetwork.org) (or local/prod) and log in as you normally would.
 
 4. Once authenticated, Postman Interceptor will automatically copy your authentication cookie to your local Postman client, and you can now hit endpoints under your user!
 
