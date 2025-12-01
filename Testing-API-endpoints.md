@@ -1,3 +1,9 @@
+- [Prerequisites](#prerequisites)
+- [How-to test any new API endpoints with Postman](#how-to-test-any-new-api-endpoints-with-postman)
+- [How to authenticate requests in Postman](#how-to-authenticate-requests-in-postman)
+  - [Prerequisites](#prerequisites-1)
+  - [Instructions](#instructions)
+
 # Prerequisites
 
 1. Postman
