@@ -1,6 +1,6 @@
 # Prerequisites
 
-Please have Postman installed.
+1. Postman
 
 # How-to test any new API endpoints with Postman
 
