@@ -48,9 +48,9 @@
 
 `just backend-coverage` - Runs `just backend-test` and opens up the JaCoCo test coverage page in your default browser.
 
-`just backend-fmt` - Runs the backend formatter (currently Prettier) and indicates whether or not you need to run the formatter on any files.
+`just backend-spotless` - Runs the backend formatter (currently Spotless with Palantir Java Formatter) and indicates whether or not you need to run the formatter on any files.
 
-`just backend-fmt-fix` - Runs the backend formatter (currently Prettier) and will write to any files that have not been formatted yet.
+`just backend-spotless-fix` - Runs the backend formatter (currently Spotless with Palantir Java Formatter) and will write to any files that have not been formatted yet.
 
 # React Email
 
