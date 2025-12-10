@@ -16,21 +16,27 @@
   - [Load Secrets](#load-secrets)
     - [Implementation](#implementation-4)
     - [Example](#example)
+  - [Check Notion PR](#check-notion-pr)
+    - [Implementation](#implementation-5)
+    - [Example](#example-1)
+  - [Send Message](#send-message)
+    - [Implementation](#implementation-6)
+    - [Example](#example-2)
 - [Scripts](#scripts)
   - [`build-image.sh`](#build-imagesh)
-    - [Implementation](#implementation-5)
-  - [`load-secrets.sh`](#load-secretssh)
-    - [Implementation](#implementation-6)
-  - [`local-db.sh`](#local-dbsh)
     - [Implementation](#implementation-7)
-  - [`run-backend-instance.sh`](#run-backend-instancesh)
+  - [`load-secrets.sh`](#load-secretssh)
     - [Implementation](#implementation-8)
-  - [`run-backend-tests.sh`](#run-backend-testssh)
+  - [`local-db.sh`](#local-dbsh)
     - [Implementation](#implementation-9)
-  - [`run-frontend-tests.sh`](#run-frontend-testssh)
+  - [`run-backend-instance.sh`](#run-backend-instancesh)
     - [Implementation](#implementation-10)
-  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
+  - [`run-backend-tests.sh`](#run-backend-testssh)
     - [Implementation](#implementation-11)
+  - [`run-frontend-tests.sh`](#run-frontend-testssh)
+    - [Implementation](#implementation-12)
+  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
+    - [Implementation](#implementation-13)
 
 # Workflow Actions
 
@@ -40,6 +46,12 @@ This is the main CI/CD file which is responsible for the following:
 
 ### Jobs
 
+- Verify PR against Notion (only runs on pull requests)
+  - Parse the numeric prefix from the PR title (e.g., "516" from "516: Add new feature")
+  - Query Notion API to verify the task ID exists in the Notion task database
+  - If the task doesn't exist, post a comment on the PR and fail the check
+  - If the task exists, update the PR description with a link to the Notion task
+  - Update the Notion task with a link to the PR
 - Running backend tests
   - Compilation test
   - Run Checkstyle for formatting
@@ -163,6 +175,53 @@ The full implementation can be found in [`.github/composite/load-secrets/action.
               with:
                 token: ${{ env.DIGITAL_OCEAN_PAT }} # loaded from the previous action
 
+```
+
+## `Check Notion PR`
+
+This composite action verifies that a PR is associated with a valid Notion task ID. It performs the following:
+
+- Parses the numeric prefix from the PR title (e.g., "516" from "516: Add new feature")
+- Queries the Notion API to verify the task ID exists in the configured Notion task database
+- If the task doesn't exist:
+  - Posts a comment on the PR notifying the author
+  - Fails the check to prevent merging
+- If the task exists:
+  - Updates the PR description with a clickable link to the Notion task
+  - Updates the Notion task's "PRs (AUTO)" field with a link to the PR
+
+### Implementation
+
+The full implementation can be found in [`.github/composite/check-notion-pr/action.yml`](https://github.com/tahminator/codebloom/blob/main/.github/composite/check-notion-pr/action.yml)
+
+### Example
+
+```yaml
+- name: Run 'Check Notion PR' composite action
+  uses: ./.github/composite/check-notion-pr
+  with:
+    PR_ID: ${{ github.event.number }}
+    GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+    GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+```
+
+## `Send Message`
+
+This composite action posts an arbitrary message as a comment to a pull request. It's used by other composite actions (like `Check Notion PR`) to communicate with PR authors.
+
+### Implementation
+
+The full implementation can be found in [`.github/composite/send-message/action.yml`](https://github.com/tahminator/codebloom/blob/main/.github/composite/send-message/action.yml)
+
+### Example
+
+```yaml
+- name: Send a message to the PR
+  uses: ./.github/composite/send-message
+  with:
+    prId: ${{ github.event.number }}
+    message: |
+      Task ID does not exist on Notion. Please set a valid Notion task ID to the start of the PR title.
 ```
 
 # Scripts
