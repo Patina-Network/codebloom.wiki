@@ -21,6 +21,7 @@
 * [Database Repository Best Practices](/tahminator/codebloom/wiki/Database-Repository-Best-Practices)
 * [Generators](/tahminator/codebloom/wiki/Generators)
 * [Authentication](/tahminator/codebloom/wiki/Authentication)
+* [Observability & Metrics](/tahminator/codebloom/wiki/Observability-and-Metrics)
   ##### Clients
 * [Leetcode Client](/tahminator/codebloom/wiki/Leetcode-Client)
 * [React Email Client](/tahminator/codebloom/wiki/React-Email-Client)
