@@ -1,3 +1,12 @@
+- [Overview](#overview)
+- [Grafana](#grafana)
+- [Actuator Endpoints](#actuator-endpoints)
+  - [Security](#security)
+  - [Available Endpoints](#available-endpoints)
+- [Prometheus Metrics](#prometheus-metrics)
+  - [Accessing Metrics](#accessing-metrics)
+  - [Testing Locally](#testing-locally)
+
 # Observability and Metrics
 
 ## Overview
