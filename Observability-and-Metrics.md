@@ -4,6 +4,13 @@
 
 Codebloom uses Spring Boot Actuator and Prometheus to provide operational insights into the running application. This allows for monitoring application health, performance metrics, and system statistics.
 
+## Grafana
+
+All metrics for production & staging can be viewed on [monitor.tahmid.io](https://monitor.tahmid.io).
+
+> [!NOTE]
+> Please reach out to [@tahminator](https://github.com/tahminator) if you are on the Codebloom dev team & need the credentials to login & view the dashboard
+
 ## Actuator Endpoints
 
 Spring Boot Actuator exposes operational information about the running application through HTTP endpoints.
