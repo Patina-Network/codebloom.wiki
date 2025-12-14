@@ -7,8 +7,6 @@
   - [Accessing Metrics](#accessing-metrics)
   - [Testing Locally](#testing-locally)
 
-# Observability and Metrics
-
 ## Overview
 
 Codebloom uses Spring Boot Actuator and Prometheus to provide operational insights into the running application. This allows for monitoring application health, performance metrics, and system statistics.
