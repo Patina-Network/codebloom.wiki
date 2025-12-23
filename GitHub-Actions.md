@@ -64,11 +64,9 @@ This is the main CI/CD file which is responsible for the following:
   - This includes linting, styling, formatting, typechecks, and more
 - Test build a Docker image
   - This will not be uploaded to the registry
-    > [!NOTE]
     > If you would like to test a deployment, you may refer to [`Deploy to staging`](#Deploying-to-staging)
 - Validate database schema
   - This task will log into the `production-ro` user in the production database and ensure that no previous database schemas were changed or modified in anyway that will cause a schema drift.
-    > [!NOTE]
     > This will *NOT* migrate the production database.
 
 The following jobs will only run once merged into the `main` branch:
@@ -102,7 +100,6 @@ This actions allows developers to deploy to our shared staging environment at [s
   - This will be uploaded to the registry `staging-latest` for deployment
 - Validate database schema
   - This task will log into the `staging-ro` user in the staging database and ensure that no previous database schemas were changed or modified in anyway that will cause a schema drift.
-    > [!NOTE]
     > This will *NOT* migrate the staging database.
 - Redeploy to DigitalOcean, which does the following:
   - Migrate the staging database if there are any new migrations
@@ -136,6 +133,9 @@ This GitHub Action is used to dispatch slash commands.
 You can find the implementation at [`.github/workflows/slash.yml`](/tahminator/codebloom/blob/main/.github/workflows/slash.yml#L1-L1).
 
 ## `Approvals`
+
+> [!CAUTION]
+> This is currently deprecated/disabled until further notice.
 
 Approvals is a custom GitHub Action that defines custom behaviors for approvals. For example, we have a two-step approval process:
 
