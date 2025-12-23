@@ -19,24 +19,27 @@
   - [Check Notion PR](#check-notion-pr)
     - [Implementation](#implementation-5)
     - [Example](#example-1)
+  - [Check Notion Commits](#check-notion-commits)
+    - [Implementation](#implementation-7)
+    - [Example](#example-3)
   - [Send Message](#send-message)
-    - [Implementation](#implementation-6)
-    - [Example](#example-2)
+    - [Implementation](#implementation-8)
+    - [Example](#example-4)
 - [Scripts](#scripts)
   - [`build-image.sh`](#build-imagesh)
-    - [Implementation](#implementation-7)
-  - [`load-secrets.sh`](#load-secretssh)
-    - [Implementation](#implementation-8)
-  - [`local-db.sh`](#local-dbsh)
     - [Implementation](#implementation-9)
-  - [`run-backend-instance.sh`](#run-backend-instancesh)
+  - [`load-secrets.sh`](#load-secretssh)
     - [Implementation](#implementation-10)
-  - [`run-backend-tests.sh`](#run-backend-testssh)
+  - [`local-db.sh`](#local-dbsh)
     - [Implementation](#implementation-11)
-  - [`run-frontend-tests.sh`](#run-frontend-testssh)
+  - [`run-backend-instance.sh`](#run-backend-instancesh)
     - [Implementation](#implementation-12)
-  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
+  - [`run-backend-tests.sh`](#run-backend-testssh)
     - [Implementation](#implementation-13)
+  - [`run-frontend-tests.sh`](#run-frontend-testssh)
+    - [Implementation](#implementation-14)
+  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
+    - [Implementation](#implementation-15)
 
 # Workflow Actions
 
@@ -205,9 +208,41 @@ The full implementation can be found in [`.github/composite/check-notion-pr/acti
     GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 ```
 
+## `Check Notion Commits`
+
+This composite action verifies that all commits in a PR follow the Notion task ID prefix convention. It performs the following:
+
+- Extracts all commit messages from the PR
+- Validates that each commit message starts with a valid Notion task ID prefix (e.g., "533: Commit message")
+- If any commits don't follow the convention or reference invalid task IDs:
+  - Posts a comment on the PR notifying the author
+  - Fails the check to prevent merging
+
+> [!NOTE]
+> This task does not need to make any network requests to Notion.
+> This is because we can receive the ticket ID from `Check Notion PR`.
+
+This composite action is called by the "Check Notion PR" workflow to ensure all commits maintain proper traceability to Notion tasks.
+
+### Implementation
+
+The full implementation can be found in [`.github/composite/check-notion-commits/action.yml`](https://github.com/tahminator/codebloom/blob/main/.github/composite/check-notion-commits/action.yml)
+
+### Example
+
+```yaml
+- name: Run 'Check Notion Commits' composite action
+  uses: ./.github/composite/check-notion-commits
+  with:
+    PR_ID: ${{ github.event.number }}
+    NOTION_ID: ${{ steps.check-notion-pr.outputs.notion_id }}
+    GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+    GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+```
+
 ## `Send Message`
 
-This composite action posts an arbitrary message as a comment to a pull request. It's used by other composite actions (like `Check Notion PR`) to communicate with PR authors.
+This composite action posts an arbitrary message as a comment to a pull request. It's used by other composite actions (like `Check Notion PR` and `Check Notion Commits`) to communicate with PR authors.
 
 ### Implementation
 
