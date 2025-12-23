@@ -47,7 +47,7 @@ The following instructions are using `homebrew` ([install instructions here](htt
    brew install node
    ```
 
-1. You must then setup `corepack`. You can follow the instructions [here](https://github.com/nodejs/corepack?tab=readme-ov-file#how-to-install) on how to install and setup `corepack`. Once setup, simply enable `pnpm` on `corepack` like so:
+1. You must then setup `corepack`. You can follow the instructions [here](https://github.com/nodejs/corepack?tab=readme-ov-file#how-to-install) under `Install Corepack using npm` on how to install and setup `corepack`. Once setup, simply enable `pnpm` on `corepack` like so:
    ```
    corepack enable pnpm
    ```
