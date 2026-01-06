@@ -9,6 +9,8 @@
 
 # Database 
 
+`just drop` - Will drop your local database's public schema using the credentials provided in `.env`
+
 `just migrate` - Will migrate your local database using the credentials provided in `.env`
 
 `just migrate-prod` - Will manually migrate production database using the credentials provided in `.env.production`
