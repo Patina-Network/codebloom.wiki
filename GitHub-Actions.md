@@ -9,37 +9,52 @@
     - [Implementation](#implementation-1)
   - [Slash Command Dispatch](#slash-command-dispatch)
     - [Implementation](#implementation-2)
+  - [PR Verifications](#pr-verifications)
+    - [Implementation](#implementation-3)
+  - [AI Code Review](#ai-code-review)
+    - [Triggers](#triggers)
+    - [Slash Commands](#slash-commands)
+    - [Implementation](#implementation-4)
+  - [AI Command Handler](#ai-command-handler)
+    - [Implementation](#implementation-5)
   - [Approvals](#approvals)
     - [Examples](#examples)
-    - [Implementation](#implementation-3)
+    - [Implementation](#implementation-6)
 - [Composite Actions](#composite-actions)
   - [Load Secrets](#load-secrets)
-    - [Implementation](#implementation-4)
+    - [Implementation](#implementation-7)
     - [Example](#example)
   - [Check Notion PR](#check-notion-pr)
-    - [Implementation](#implementation-5)
+    - [Implementation](#implementation-8)
     - [Example](#example-1)
   - [Check Notion Commits](#check-notion-commits)
-    - [Implementation](#implementation-7)
-    - [Example](#example-3)
+    - [Implementation](#implementation-9)
+    - [Example](#example-2)
   - [Send Message](#send-message)
-    - [Implementation](#implementation-8)
+    - [Implementation](#implementation-10)
+    - [Example](#example-3)
+  - [Disable man-db](#disable-man-db)
+    - [Implementation](#implementation-11)
+  - [Backend Pre Test](#backend-pre-test)
+    - [Implementation](#implementation-12)
     - [Example](#example-4)
 - [Scripts](#scripts)
   - [`build-image.sh`](#build-imagesh)
-    - [Implementation](#implementation-9)
-  - [`load-secrets.sh`](#load-secretssh)
-    - [Implementation](#implementation-10)
-  - [`local-db.sh`](#local-dbsh)
-    - [Implementation](#implementation-11)
-  - [`run-backend-instance.sh`](#run-backend-instancesh)
-    - [Implementation](#implementation-12)
-  - [`run-backend-tests.sh`](#run-backend-testssh)
     - [Implementation](#implementation-13)
-  - [`run-frontend-tests.sh`](#run-frontend-testssh)
+  - [`load-secrets.sh`](#load-secretssh)
     - [Implementation](#implementation-14)
-  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
+  - [`local-db.sh`](#local-dbsh)
     - [Implementation](#implementation-15)
+  - [`run-backend-compile-tests.sh`](#run-backend-compile-testssh)
+    - [Implementation](#implementation-16)
+  - [`run-backend-instance.sh`](#run-backend-instancesh)
+    - [Implementation](#implementation-17)
+  - [`run-backend-tests.sh`](#run-backend-testssh)
+    - [Implementation](#implementation-18)
+  - [`run-frontend-tests.sh`](#run-frontend-testssh)
+    - [Implementation](#implementation-19)
+  - [`transform-yaml-with-env.sh`](#transform-yaml-with-envsh)
+    - [Implementation](#implementation-20)
 
 # Workflow Actions
 
@@ -124,13 +139,57 @@ To trigger deployment to staging, you just have to comment `/deploy` as a commen
 
 You can find the implementation at [`.github/workflows/slash.yml`](/tahminator/codebloom/blob/main/.github/workflows/slash.yml#L1-L1).
 
-## `Slash Command Dispatch`
+## `PR Verifications`
 
-This GitHub Action is used to dispatch slash commands. 
+This workflow runs on every pull request to verify that it meets the project's standards. It performs the following checks:
+
+- Runs the `Check Notion PR` composite action to verify the PR is linked to a valid Notion task
+- Runs the `Check Notion Commits` composite action to verify all commits follow the Notion task ID prefix convention
+
+This workflow runs separately from the main CI/CD workflow to provide faster feedback on PR metadata issues.
 
 ### Implementation
 
-You can find the implementation at [`.github/workflows/slash.yml`](/tahminator/codebloom/blob/main/.github/workflows/slash.yml#L1-L1).
+You can find the implementation at [`.github/workflows/pr-verifications.yml`](/tahminator/codebloom/blob/main/.github/workflows/pr-verifications.yml#L1-L1).
+
+## `AI Code Review`
+
+This workflow provides automated AI-powered code review for pull requests using Qodo PR-Agent.
+
+### Triggers
+
+The workflow runs automatically on:
+- Pull request opened
+- Pull request reopened
+- Pull request marked as ready for review
+
+It can also be triggered manually via slash commands in PR comments.
+
+### Slash Commands
+
+- `/review` - Triggers an AI review of the PR changes
+- `/describe` - Generates an AI-powered description of the PR
+- `/improve` - Provides AI-powered code improvement suggestions
+
+The AI review integrates with Notion by including task context in the review, ensuring the implementation matches acceptance criteria.
+
+### Implementation
+
+You can find the implementation at [`.github/workflows/ai-review.yml`](/tahminator/codebloom/blob/main/.github/workflows/ai-review.yml#L1-L1).
+
+## `AI Command Handler`
+
+This workflow handles the `/ai` slash command dispatched from PRs. When triggered, it posts the following commands as comments on the PR to trigger the AI Code Review workflow:
+
+- `/review`
+- `/describe`
+- `/improve`
+
+This allows triggering all AI review features with a single `/ai` command.
+
+### Implementation
+
+You can find the implementation at [`.github/workflows/ai-command.yml`](/tahminator/codebloom/blob/main/.github/workflows/ai-command.yml#L1-L1).
 
 ## `Approvals`
 
@@ -259,6 +318,36 @@ The full implementation can be found in [`.github/composite/send-message/action.
       Task ID does not exist on Notion. Please set a valid Notion task ID to the start of the PR title.
 ```
 
+## `Disable man-db`
+
+This composite action disables the `man-db` auto-update triggers on Ubuntu runners to speed up CI time. Package installations that would normally trigger man-db updates will skip this step.
+
+### Implementation
+
+The full implementation can be found in [`.github/composite/disable-mandb/action.yml`](https://github.com/tahminator/codebloom/blob/main/.github/composite/disable-mandb/action.yml)
+
+## `Backend Pre Test`
+
+This composite action runs backend linting, formatting checks, and compilation without running the full test suite. It's used for fast feedback on code quality issues.
+
+The action performs:
+- Disables man-db to speed up CI
+- Sets up OpenJDK 25 with Maven caching
+- Runs Spotless formatting check
+- Runs Checkstyle linting
+- Compiles the project (skipping tests)
+
+### Implementation
+
+The full implementation can be found in [`.github/composite/test/backend-pre-test/action.yml`](https://github.com/tahminator/codebloom/blob/main/.github/composite/test/backend-pre-test/action.yml)
+
+### Example
+
+```yaml
+- name: Run backend pre-test checks
+  uses: ./.github/composite/test/backend-pre-test
+```
+
 # Scripts
 
 These scripts are used within CI to help share logic between actions.
@@ -306,6 +395,20 @@ This script provides functions for managing a local PostgreSQL database in Docke
 ### Implementation
 
 You can find the implementation at [`.github/scripts/local-db.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/local-db.sh).
+
+## `run-backend-compile-tests.sh`
+
+This script runs quick backend validation checks without the full test suite:
+
+- Runs Spotless formatting check (`spotless:check`)
+- Runs Checkstyle linting (`checkstyle:check`)
+- Compiles and verifies the project without running tests (`verify -Dmaven.test.skip=true`)
+
+This is used by the `Backend Pre Test` composite action for fast feedback on code quality.
+
+### Implementation
+
+You can find the implementation at [`.github/scripts/run-backend-compile-tests.sh`](https://github.com/tahminator/codebloom/blob/main/.github/scripts/run-backend-compile-tests.sh).
 
 ## `run-backend-instance.sh`
 

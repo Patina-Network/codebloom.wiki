@@ -6,6 +6,7 @@
   ##### Other
 * [Technical Docs](/tahminator/codebloom/wiki/Technical-Docs)
 * [Feature Docs](/tahminator/codebloom/wiki/Feature-Docs)
+* [CI Commands](/tahminator/codebloom/wiki/CI-Commands)
 * [Contributing](/tahminator/codebloom/wiki/Contributing)
   ##### Quick Links
 * [Codebloom](https://codebloom.patinanetwork.org) ↗
