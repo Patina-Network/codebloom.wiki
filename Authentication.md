@@ -26,23 +26,23 @@
 
 ## Backend Objects
 
-- [`Protector.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/security/Protector.java) is used to validate whether the user is logged in or not. It automatically handles unauthorized requests (and any other `ResponseStatusException`) via [ControllerExceptionHandler.java](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/utilities/exception/ControllerExceptionHandler.java)
+- [`Protector.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/security/Protector.java) is used to validate whether the user is logged in or not. It automatically handles unauthorized requests (and any other `ResponseStatusException`) via [ControllerExceptionHandler.java](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/utilities/exception/ControllerExceptionHandler.java)
 
-- [`Protected.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/security/annotation/Protected.java) can be applied to a controller method as an annotation. You can find an example inside of the file's Javadoc.
+- [`Protected.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/security/annotation/Protected.java) can be applied to a controller method as an annotation. You can find an example inside of the file's Javadoc.
 
-  - [`AuthController.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/api/auth/AuthController.java) contains examples of using Protector.java to protect endpoints.
+  - [`AuthController.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/api/auth/AuthController.java) contains examples of using Protector.java to protect endpoints.
 
-- [`GlobalExceptionHandler.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/utilities/GlobalExceptionHandler.java) manages exception handling for unauthorized requests
+- [`GlobalExceptionHandler.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/org/patinanetwork/codebloom/utilities/GlobalExceptionHandler.java) manages exception handling for unauthorized requests
 
-- [`SecurityConfig.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/api/auth/security/SecurityConfig.java) holds the OAuth provider
+- [`SecurityConfig.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/org/patinanetwork/codebloom/api/auth/security/SecurityConfig.java) holds the OAuth provider
 
-  - [`CustomAuthenticationSuccessHandler.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/api/auth/security/CustomAuthenticationSuccessHandler.java) actually handles the process of authenticating the user once they have been successfully redirected from the OAuth provider back to our server
+  - [`CustomAuthenticationSuccessHandler.java`](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/api/auth/security/CustomAuthenticationSuccessHandler.java) actually handles the process of authenticating the user once they have been successfully redirected from the OAuth provider back to our server
 
 # Examples
 
 ## Annotation
 
-You may use the [`Protected`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/security/annotation/Protected.java) annotation to validate requests manually like so:
+You may use the [`Protected`](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/security/annotation/Protected.java) annotation to validate requests manually like so:
 
 ```java
 @RestController
@@ -63,7 +63,7 @@ public class ApiController {
 
 ## Imperative
 
-You may use the [`Protector`](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/security/Protector.java) class to validate requests manually like so:
+You may use the [`Protector`](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/security/Protector.java) class to validate requests manually like so:
 
 ```java
 @RestController

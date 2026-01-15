@@ -1,6 +1,6 @@
 # Naming conventions
 
-1.   All Java files must match the name of their class/interface/enum. So `src/main/java/com/patina/codebloom/CodebloomApplication.java` will expose the class CodebloomApplication.
+1.   All Java files must match the name of their class/interface/enum. So `src/main/java/org/patinanetwork/codebloom/CodebloomApplication.java` will expose the class CodebloomApplication.
 1.   All Java classes/interfaces/enums must be in PascalCase, while actual functions, methods, and variables can be written in camelCase.
 
 # Abstraction / Code Structure
@@ -9,11 +9,11 @@ It's a little difficult to draw the line between what should be grouped together
 
 1.   All controllers should be grouped by service, such as the `AuthController`, `LeaderboardController`, `SubmissionController`. Considering the gravity of Codebloom, it may be inevitable that there will be some bleed between the jurisdiction of each controller. If that is the case, it isn't an issue; just make sure it's documented so that the rest of the team can understand what you did.
 
-1.   You can also group Request bodies and Response bodies within the same folder of the controller as long as you group it by a `body` folder. For example, check this [example](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/api/submission).
+1.   You can also group Request bodies and Response bodies within the same folder of the controller as long as you group it by a `body` folder. For example, check this [example](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/api/submission).
 
 1.   Classes/Objects that can be shared across many different boundaries, such as database items and repositories or the LeetCode API client should be stored in the `common` folder. This isn't too strict, and it's never a bad idea to ask me what should and should not go in there.
 
-1.   Scheduled tasks should go in the `/scheduled` folder, so it's not polluting the rest of the codebase. Check it out [here](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/scheduled).
+1.   Scheduled tasks should go in the `/scheduled` folder, so it's not polluting the rest of the codebase. Check it out [here](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/scheduled).
 
 1.   The `utilities` folder is used to setup things that the core application may use that the actual user code doesn't **really** touch, like loading the frontend files or a global exception handler.
 
@@ -30,9 +30,9 @@ It's a little difficult to draw the line between what should be grouped together
 > - [codebloom.patinanetwork.org/swagger-ui.html](https://codebloom.patinanetwork.org/swagger-ui.html) 
 > - [stg.codebloom.patinanetwork.org/swagger-ui.html](https://stg.codebloom.patinanetwork.org/swagger-ui.html)
 
--   _Only for controllers_ - These documentations are automatically generated within your code, so just take a look at [this](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/api/user/UserController.java) on what a good example of auto-documentation should look like. However, this is one of those things that just run really deep so if you have never used `Springdoc` before, I think it would be better to have a quick one on one so we can see eye to eye.
+-   _Only for controllers_ - These documentations are automatically generated within your code, so just take a look at [this](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/api/user/UserController.java) on what a good example of auto-documentation should look like. However, this is one of those things that just run really deep so if you have never used `Springdoc` before, I think it would be better to have a quick one on one so we can see eye to eye.
 
--   For non-controllers, you can always use Javadoc comments on a class/function to help clarify details that may be important. Click [here](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/simpleredis/SimpleRedis.java) and [here](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/db/repos/leaderboard/LeaderboardRepository.java) to see a very good example of clear documentation for a class or a function that may need it. This is not strictly enforced, but a good rule of thumb is if someone else can't just easily read it and understand it, you should probably comment it.
+-   For non-controllers, you can always use Javadoc comments on a class/function to help clarify details that may be important. Click [here](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/simpleredis/SimpleRedis.java) and [here](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/db/repos/leaderboard/LeaderboardRepository.java) to see a very good example of clear documentation for a class or a function that may need it. This is not strictly enforced, but a good rule of thumb is if someone else can't just easily read it and understand it, you should probably comment it.
 
 ### SQL
 

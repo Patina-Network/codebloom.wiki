@@ -172,5 +172,5 @@ This document should represent the best practices for writing/creating repositor
         - There is a chance you may need to implement a method that doesn't fall neatly into the standards, such as searching for an external object ID (e.g. finding UserTags by using an userId). These are completely reasonable, and it's well within means to attempt a solution, which can get revised during pull requests.
 
 5. ## Examples
-    - [Lobby table](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/db/repos/lobby/LobbyRepository.java)
-    - [LobbyQuestion table](https://github.com/tahminator/codebloom/tree/main/src/main/java/com/patina/codebloom/common/db/repos/lobby/LobbyQuestionRepository.java)
+    - [Lobby table](https://github.com/tahminator/codebloom/blob/main/src/main/java/org/patinanetwork/codebloom/common/db/repos/lobby/LobbyRepository.java)
+    - [LobbyQuestion table](https://github.com/tahminator/codebloom/tree/main/src/main/java/org/patinanetwork/codebloom/common/db/repos/lobby/LobbyQuestionRepository.java)

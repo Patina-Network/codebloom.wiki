@@ -4,10 +4,10 @@
 
 # Intro
 
-[`ReactEmailClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/template/ReactEmailClient.java) is the wrapper that allows the backend to use React Email templates. 
+[`ReactEmailClient.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/org/patinanetwork/codebloom/common/email/template/ReactEmailClient.java) is the wrapper that allows the backend to use React Email templates. 
 
 > [!NOTE]
-> Find [`ReactEmailClientImpl.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/common/email/template/ReactEmailClientImpl.java) here
+> Find [`ReactEmailClientImpl.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/org/patinanetwork/codebloom/common/email/template/ReactEmailClientImpl.java) here
 
 # Implementation
 
@@ -19,5 +19,5 @@
 
 # Examples
 
-- [`ReactEmailClientTest.java`](https://github.com/tahminator/codebloom/blob/main/src/test/java/com/patina/codebloom/reactEmail/ReactEmailClientTest.java)
-- [`AuthController.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/com/patina/codebloom/api/auth/AuthController.java#L122-L168) where the school email template is used to send school verification emails
+- [`ReactEmailClientTest.java`](https://github.com/tahminator/codebloom/blob/main/src/test/java/org/patinanetwork/codebloom/reactEmail/ReactEmailClientTest.java)
+- [`AuthController.java`](https://github.com/tahminator/codebloom/blob/main/src/main/java/org/patinanetwork/codebloom/api/auth/AuthController.java#L122-L168) where the school email template is used to send school verification emails
