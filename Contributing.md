@@ -1,7 +1,8 @@
 # **Pull Request Guidelines**
 ## Before You Open a PR
 
-> [!NOTE] If you aren’t sure whether or not you’re doing the right thing, please create the PR anyways. We’re happy to accept any contribution, and we’ll help you make any necessary changes that may be needed!
+> [!NOTE] 
+> If you aren’t sure whether or not you’re doing the right thing, please create the PR anyways. We’re happy to accept any contribution, and we’ll help you make any necessary changes that may be needed!
 
 We value learning, iteration, and collaboration. A PR doesn’t have to be perfect to be useful.
 
