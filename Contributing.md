@@ -7,11 +7,11 @@
 
 # **Review Process**
 
-* Please Follow the PR Checklist Before Review.
+* The PR checklist is for developers. If you open a PR, we’ll work with you to complete it.
 
-* All pull requests go through the developers before being merged.
+* All pull requests will be reviewed by a developer from the Codebloom team.
 
-* There’s no need to @ mention any developers. We aim to respond as quickly as we can, but larger or more complex PRs may take a bit longer.
+* Please try to refrain from @ing developers. We aim to respond as quickly as we can, but larger or more complex PRs may take a bit longer.
 
 
 
