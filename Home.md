@@ -1,5 +1,5 @@
 > [!CAUTION]
-> Wiki is currently being written. Apologies in advances for lots of broken links and outdated/incorrect information.
+> Wiki is now deprecated, will be removed in the near future. Please use `./README.md` in the repository to navigate through documentation instead.
 
 ## What is CodeBloom?
 
